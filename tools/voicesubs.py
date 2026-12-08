@@ -158,8 +158,15 @@ DRAW:                       # a0 = GsOT, t1 = block
     lw t4, %lo(DUR)(s1)
     subu t2, t2, t3
     sltu t5, t2, t4
-    beq t5, zero, DR_GO     # nothing due
+    bne t5, zero, DR_ON
+    lui t0, %hi(VARS)       # nothing due: forget this block (its memory may be reused: S00's menu block)
+    lw t2, %lo(VARS)(t0)
     nop
+    bne t2, s1, DR_GO
+    nop
+    b DR_GO
+    sw zero, %lo(VARS)(t0)
+DR_ON:
     lw t2, %lo(CUR)(s1)
     lw t3, %lo(DRAWN)(s1)
     nop
@@ -195,16 +202,30 @@ DR_ADD:                     # screen position: relative to the drawing offset of
     subu t3, t3, t4         # x0
     addiu t5, zero, SY
     subu t5, t5, t6         # y0
-    sh t3, 8(t2)
-    sh t5, 10(t2)
-    sh t5, 18(t2)
-    sh t3, 24(t2)
+    lw t6, %lo(CUR)(s1)     #BOX black box behind the text (menus: the game's own text is under it):
+    nop                     #BOX the 4 bytes before the text = {x, y, width / 2, height}
+    addu t6, t6, s1         #BOX
+    lbu t7, -4(t6)          #BOX
+    lbu t8, -3(t6)          #BOX
+    addu t7, t7, t3         #BOX
+    addu t8, t8, t5         #BOX
+    sh t7, 8(t2)            #BOX
+    sh t8, 10(t2)           #BOX
+    lbu t7, -2(t6)          #BOX
+    lbu t8, -1(t6)          #BOX
+    sll t7, t7, 1           #BOX
+    sh t7, 12(t2)           #BOX
+    sh t8, 14(t2)           #BOX
+    sh t3, PO+8(t2)
+    sh t5, PO+10(t2)
+    sh t5, PO+18(t2)
+    sh t3, PO+24(t2)
     addiu t3, t3, TW
     addiu t5, t5, TH
-    sh t3, 16(t2)
-    sh t5, 26(t2)
-    sh t3, 32(t2)
-    sh t5, 34(t2)
+    sh t3, PO+16(t2)
+    sh t5, PO+26(t2)
+    sh t3, PO+32(t2)
+    sh t5, PO+34(t2)
                             # insert the sprite right after the list's own entry org[0] (drawn after
     lw t3, 20(sp)           # every other entry; the game resets the entries each frame; undone next frame anyway).
     lui t5, 0x00ff          # Never after the list's closing packet: libgs moves/shares that one (GsSortOt).
@@ -226,7 +247,7 @@ DA_SKIP:
     nop
     and t7, t7, t5
 DA_LINK:
-    lui t6, 0x0900
+    lui t6, PLENHI
     or t6, t6, t7
     sw t6, 0(t2)            # our sprite -> the old next item
     lui t7, %hi(VARS)
@@ -405,13 +426,17 @@ CRECT:
 PAL:
     .half 0, 0x8000, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 SPRA:
-    .word 0x09000000, 0x2c808080
+    .word PTAG
+    .word 0x60000000, 0, 0  #BOX tile (black) before the picture, in the same packet
+    .word 0x2c808080
     .half SX, SY, TUV0, TCLUT
     .half SX2, SY, TUV1, TTPAGE
     .half SX, SY2, TUV2, 0
     .half SX2, SY2, TUV3, 0
 SPRB:
-    .word 0x09000000, 0x2c808080
+    .word PTAG
+    .word 0x60000000, 0, 0  #BOX tile (black) before the picture, in the same packet
+    .word 0x2c808080
     .half SX, SY, TUV0, TCLUT
     .half SX2, SY, TUV1, TTPAGE
     .half SX, SY2, TUV2, 0
@@ -486,18 +511,31 @@ def encode(text):
     return bytes(out + [0])
 
 
-def block(bank, nvag, seconds):
-    """The block for one bank: code + font + texts. seconds: {vag: sample length}."""
+def boxed(text):
+    """{x, y, width / 2, height} of the black box behind the encoded text, then the text."""
+    lines = smallfont.wrap(text, WRAP)
+    x = max(0, min((TW - smallfont.width(ln)) // 2 for ln in lines) - 3)
+    w = TW - 2 * x
+    y, h = (0, TH) if len(lines) == 2 else (TH - 12, 12)
+    return bytes([x, y, w // 2, h]) + encode(text)
+
+
+def block(bank, nvag, seconds, box=False):
+    """The block for one bank: code + font + texts. seconds: {vag: sample length}. box: black box behind the text."""
     lines = lines_for(bank)
     c = consts()
-    c.update(NVAGV=nvag + 1, FONTBYTES=", ".join(str(b) for b in smallfont.data()))
-    src = subst(BLOCK, c)
+    c.update(NVAGV=nvag + 1, FONTBYTES=", ".join(str(b) for b in smallfont.data()),
+             PO=12 if box else 0, PTAG=(12 if box else 9) << 24, PLENHI=(12 if box else 9) << 8)
+    src = "\n".join(ln for ln in BLOCK.split("\n") if box or "#BOX" not in ln)
+    src = subst(src, c)
     code, sym = assemble(src, 0x80000000)
     base = len(code) + 4 * (nvag + 1)
     tab, texts = bytearray(), bytearray()
     for v in range(nvag + 1):
         if v in lines:
             frames = max(MINF, int(seconds.get(v, 1.0) * 60) + HOLD)
+            if box:
+                texts += boxed(lines[v])[:4]
             tab += struct.pack("<HH", base + len(texts), frames)
             texts += encode(lines[v])
         else:
@@ -522,6 +560,67 @@ def with_block(raw, bank, seconds):
     return head + raw[len(head):body] + blk + raw[body:], len(blk)
 
 
+# S00 (resident bank, control-room callouts on the start menu / pilot select): its file cannot hold the block
+# (the menu files load at $80013000, 264 bytes after its header), so the block lives in the movie player's
+# resident area (moviesubs.py copies it to S00BLK before every movie; the opening movie plays before the menus;
+# that area is untouched on the menus). S00 gets only a small trampoline after its VAB header: it checks the
+# block's start and end marks, else plays the sound as usual. Missions overwrite S00's header area ($800115F0..),
+# trampoline included, so the trampoline exists only while S00 is the menu bank.
+TRAMP = r"""
+TR:
+    .word MAGIC
+    b TR_NO                 # +4: never the current block (BVON notes S00BLK), kept for the layout
+    nop
+    lui t1, %hi(S00BLK)     # +12, sound interrupt: t0-t5
+    addiu t1, t1, %lo(S00BLK)
+    lui t4, MAGHI
+    ori t4, t4, MAGLO
+    lw t2, 0(t1)
+    lw t3, S00END(t1)
+    bne t2, t4, TR_K
+    nop
+    bne t3, t4, TR_K
+    addiu t5, t1, 12
+    jr t5
+    nop
+TR_K:
+    j KEYON
+    nop
+TR_NO:
+    lw a0, 16(a0)
+    j DRAWOTAG
+    nop
+"""
+
+
+def s00_block():
+    """(address, bytes) of S00's block in the movie player's resident area (moviesubs.SETB = its end)."""
+    import moviesubs
+    idx = json.load(open(os.path.join(paths.ROOT, "work", "audio", "vab2", "index.json")))
+    raw = open(os.path.join(paths.DISCDIR, "S", "S00.BIN"), "rb").read()
+    n = struct.unpack_from("<I", raw)[0]
+    hdr = struct.unpack_from("<%dI" % n, raw, 4)[-2]
+    blk = block("S00", struct.unpack_from("<H", raw, hdr + 0x16)[0],
+                {x["vag"]: x["sec"] for x in idx if x["bank"] == "S00"}, box=True)
+    blk += struct.pack("<IIII", MAGIC, 0, 0, 0)
+    return (moviesubs.SETB - len(blk)) & ~15, blk
+
+
+def s00_file():
+    at, blk = s00_block()
+    raw = open(os.path.join(paths.DISCDIR, "S", "S00.BIN"), "rb").read()
+    n = struct.unpack_from("<I", raw)[0]
+    offs = list(struct.unpack_from("<%dI" % n, raw, 4))
+    body = offs[-1]
+    c = dict(consts(), S00BLK=at, S00END=len(blk) - 16)
+    tr, _ = assemble(subst(TRAMP, c), 0x80010000 + body)
+    tr += bytes((-len(tr)) % 16)
+    assert 0x80010000 + body + len(tr) <= 0x80013000      # the menu files load at $80013000
+    offs[-1] = body + len(tr)
+    head = struct.pack("<I", n) + struct.pack("<%dI" % n, *offs)
+    return head + raw[len(head):body] + tr + raw[body:]
+
+
 def files(log=print, exe=None):
     """exe: the program as patched so far (other tools change it too)."""
     idx = json.load(open(os.path.join(paths.ROOT, "work", "audio", "vab2", "index.json")))
@@ -535,6 +634,8 @@ def files(log=print, exe=None):
         new, size = with_block(raw, bank if k != 20 else "S07", secs)
         out["S/%s.BIN" % bank] = new
         total = max(total, size)
+    if lines_for("S00"):
+        out["S/S00.BIN"] = s00_file()
     exe = exe or open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read()
     out["SLPS_027.91"] = stub_files(exe)
     log(f"voice subtitles: {len(out) - 1} banks, block up to {total} bytes each")

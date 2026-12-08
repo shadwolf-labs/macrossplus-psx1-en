@@ -400,6 +400,16 @@ MS_CP:
     addiu t2, t2, -4
     bgtz t2, MS_CP
     addiu t1, t1, 4
+    la t0, S00IMG           # the menu callouts' subtitle block (voicesubs.py, S00)
+    li t1, S00BLK
+    li t2, S00LEN
+MS_CP2:
+    lw t3, 0(t0)
+    addiu t0, t0, 4
+    sw t3, 0(t1)
+    addiu t2, t2, -4
+    bgtz t2, MS_CP2
+    addiu t1, t1, 4
     la t0, CLIPS            # {StrInfo, count, list size, list} per subtitled movie, ends with 0
 MS_FIND:
     lw t1, 0(t0)
@@ -475,14 +485,18 @@ def build(log=print):
         clips += struct.pack("<III", TABLE + 36 * k, len(rows), len(body)) + body
     clips += bytes(4)
     end = list_at + biggest
-    assert end <= SETB, f"resident area too small: {end - RES} bytes"
+    import voicesubs
+    s00at, s00 = voicesubs.s00_block()
+    assert end <= s00at, f"resident area too small: {end - RES} + {len(s00)} bytes"
     tail_at = RING                      # the player's variables lie between the file end and the ring buffer
     raw += bytes(RING - BASE - len(raw))
-    tc = dict(c, RESIMG=0, RESLEN=len(img), CLIPS=0, LIST=list_at, LISTN=sym["LISTN"])
+    tc = dict(c, RESIMG=0, RESLEN=len(img), CLIPS=0, LIST=list_at, LISTN=sym["LISTN"], S00IMG=0, S00BLK=s00at,
+              S00LEN=len(s00))
     tcode, _ = assemble(ASM_TAIL, tail_at, tc)
-    tc.update(RESIMG=tail_at + len(tcode), CLIPS=tail_at + len(tcode) + len(img))
+    tc.update(RESIMG=tail_at + len(tcode), S00IMG=tail_at + len(tcode) + len(img),
+              CLIPS=tail_at + len(tcode) + len(img) + len(s00))
     tcode, _ = assemble(ASM_TAIL, tail_at, tc)
-    tail = tcode + img + clips
+    tail = tcode + img + s00 + clips
     for a, (old, lab) in HOOKS.items():
         o = a - BASE
         assert struct.unpack_from("<I", raw, o)[0] == old, hex(a)
@@ -493,7 +507,7 @@ def build(log=print):
     global TAIL_END
     TAIL_END = BASE + len(out)
     log(f"movie subtitles: {len(lists)} movies, {sum(len(r) for r in lists.values())} lines; MOVIE.BIN "
-        f"14176 -> {len(out)} bytes; resident {end - RES} of {SETB - RES} bytes")
+        f"14176 -> {len(out)} bytes; resident {end - RES} + S00 block {len(s00)} of {SETB - RES} bytes")
     assert tail_at + len(tail) < 0x800637D0
     return out
 
