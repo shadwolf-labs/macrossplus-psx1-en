@@ -192,3 +192,7 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   played (a cut Isamu/Yang/Lucy scene, incl. v05 9.8 s "任せておけって…" = clip 255) -> no subtitle needed.
 - Debrief jump discs: HARA1 copies the pilot from $801F3B35 at its start; the jump must force that too (insert.py
   does, 2026-12-08), else Isamu scenes play Guld's script and voices (white bars = rows past the picture).
+- Staff credits: H1/T36 ($124, loaded by overlay P/HARA2 at +$86C; T37 = $125 at +$8A8): 2 big pictures +
+  12 sheets 256x256 4-bit (VRAM x 640..), names packed into strips (Japanese + English mixed), shown as many
+  small sprites -> English cannot be redrawn in place (wider than kanji): plan = subtitle strip on a black box
+  timed to the roll (as Yamato Game 2 tools/endcredits.py), names romanized.

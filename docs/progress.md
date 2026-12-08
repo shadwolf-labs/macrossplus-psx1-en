@@ -78,3 +78,5 @@ $801EBDE4; the program's file table and the overlay clear table must follow any 
 - The callouts also play on the story debrief screens: on all 480-line screens the subtitles are now double
   height at the bottom (captures/callouts_debrief.png, callouts_480.png). test_vs6 checked: menus, pilot select,
   first mission, debrief T22 (jump disc). vs5 deleted.
+- Staff credits looked at: 12 sheets of packed name strips (overlay HARA2). Plan: English strip on a black box
+  timed to the roll (as in Yamato 2); needs the roll's step counter and a jump to the ending. Not started.
