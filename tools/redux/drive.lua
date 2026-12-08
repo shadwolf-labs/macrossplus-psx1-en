@@ -110,6 +110,8 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                     pcall(function()
                         local r = PCSX.getRegisters()
                         if s.notra and tonumber(r.GPR.n.ra) == s.notra then return end  -- skip one caller
+                        if s.ifmem and ffi.cast("uint8_t*", PCSX.getMemPtr())[bit.band(s.ifmem, 0x1FFFFF)] ~= s.ifbyte then return end
+                        if s.ifreg and tonumber(r.GPR.n[s.ifreg]) ~= s.ifval then return end  -- only when reg == value
                         if s.uniq then  -- log each value of register s.uniq once (e.g. every glyph code drawn)
                             s.seen = s.seen or {}
                             local v = tonumber(r.GPR.n[s.uniq])

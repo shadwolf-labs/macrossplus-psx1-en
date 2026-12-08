@@ -100,6 +100,8 @@ def files(log=print):
     out.update(cardmsg.files())                     # memory card messages
     import moviesubs
     out.update(moviesubs.files(log))                # movie subtitles (script/movies.json)
+    import voicesubs
+    out.update(voicesubs.files(log, out.get("SLPS_027.91")))   # mission voice subtitles (script/en/voices.tsv)
     return out
 
 

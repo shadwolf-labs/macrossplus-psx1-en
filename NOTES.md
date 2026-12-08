@@ -157,3 +157,21 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   overlay; entry 5 = MOVIE.BIN $80053760-$800D37E4). moviesubs.py starts MOVIE's range after its own tail.
 - Debugging freezes: Redux pauses (0 % CPU) on a CPU exception; tools/redux.py now streams the emulator log to
   OUTDIR/log.txt ("First chance exception: ... from ADDR").
+
+## Mission voices: how they play, and the voice subtitles (2026-12-08)
+- Stage sound bank S/Sxx.BIN = pack {count, offsets}: SEQs, VAB header, VAB body (last). Voice exchange k = SEQ k:
+  program change k, notes 60/62/64 = tones 0/1/2 (one sample each), timing in the SEQ (480 ticks/beat, 120 bpm).
+  VAG number = program*3+tone+1 = sample name index + 1 (S11 program 6 = S11_15..17, confirmed in the emulator).
+- Sound library (libsnd): voice key-on $801DEBA0 (called at $801DDDEC from the SEQ engine, $801DCA24 SsUtKeyOn);
+  _svm_cur bank id byte $801FEA19, program $801FEA1E, VAG number $801FEA2E; VAB header of bank n: $801FE970[n];
+  key-on mask flushed in the sound tick ($801E2A88, every frame - useless as a trigger). VSync counter $801F2E94.
+- Load chain: during missions files load one after another from $800115F0 (fixed in INITM); a sound bank keeps
+  file start .. body offset (next file = start + last offset), so data put between VAB header and body stays
+  resident with its bank. S00 (boot, $80010000) cannot grow: the chain start is fixed.
+- Graphics: DrawOTag $801BCC20; GsDrawOt $801C2550 (`lw a0,16(a0)` = ot->tag; GsOT {length, org, offset, point,
+  tag}); LoadImage $801BC8D8. libgpu debug level byte $801EBDD6 = 0 always -> its debug strings ($801B73A0..,
+  $801B73E0-$801B7437, $801B7498-$801B7527) are never printed: our resident stub lives there.
+- Free in all 34 RAM / 32 video memory snapshots: VRAM x 960-1023, y 432-495 (subtitle picture + palette).
+  RAM holes in BSS ($801F7768 8 KB = probably the memory card buffer) are NOT safe.
+- Disc: S/S00-S24 are the last files of the data track, back to back, 150 free sectors after them;
+  build_disc.py repacks that tail when one grows.

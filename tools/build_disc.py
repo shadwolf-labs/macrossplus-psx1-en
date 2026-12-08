@@ -127,6 +127,36 @@ def build(name, files=None, move=(), log=print):
 
     changed = {}   # path: (old lba, old size, new lba, new size) -> the program's own position table (see below)
 
+    # The last files of the data track (S/S00-S24) are packed back to back with the free sectors after them: when
+    # one of them grows, it and every file after it are written again one after another from its place (positions
+    # in the directory and the program's table follow), instead of moving it alone to the free sectors.
+    order = sorted((r[2], p) for p, r in recs.items() if r[2] < TRACK1_SECTORS)
+    tail = [order[-1][1]]
+    for (l0, p0), (l1, p1) in zip(order[-2::-1], order[::-1]):
+        if l0 + used[p0][1] != l1:
+            break
+        tail.insert(0, p0)
+    grow = [p for p in tail if p in files and p not in move
+            and (len(files[p]) + 2047) // 2048 > used[p][1]]
+    if grow:
+        first = tail.index(min(grow, key=lambda p: used[p][0]))
+        cursor = used[tail[first]][0]
+        datas = [files[p] if p in files else img_read(img, recs[p]) for p in tail[first:]]   # read all first
+        for path, data in zip(tail[first:], datas):
+            rec = recs[path]
+            n = (len(data) + 2047) // 2048
+            img.write_file(cursor, data)
+            changed[path] = (rec[2], rec[3], cursor, len(data))
+            img.set_record(rec, cursor, len(data))
+            used[path] = (cursor, n)
+            if cursor != rec[2]:
+                log(f"{path}: {len(data)} bytes repacked {rec[2]} -> {cursor}")
+            cursor += n
+        for k in range(cursor, free):    # sectors after the repacked tail: zeroed data sectors
+            img.put(k, make_sector(k, b"", False))
+        free = cursor
+        files = {p: d for p, d in files.items() if p not in tail[first:]}
+
     # moved files first: a file may then grow into the sectors they leave free
     for path in sorted(set(move)) + sorted(set(files) - set(move)):
         rec = recs[path]

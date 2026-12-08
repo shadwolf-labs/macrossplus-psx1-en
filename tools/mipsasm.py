@@ -6,7 +6,7 @@
 Syntax: one instruction per line, `label:` lines, comments after # or ;. Registers by name ($ optional).
 Numbers: 123, 0x7B, -4, or a label/extern name (also NAME+4); %hi(X) / %lo(X) for lui/addiu pairs.
 Directives: .word a, b  .half a  .byte a, b  .align N  .space N  .ascii "text"
-Pseudo: nop, move rd, rs, li rt, imm (always lui+ori, 2 words), la rt, label (lui+addiu, 2 words), b label.
+Pseudo: nop, bal label (pc-relative call), move rd, rs, li rt, imm (always lui+ori, 2 words), la rt, label (lui+addiu, 2 words), b label.
 """
 import re
 import struct
@@ -20,7 +20,7 @@ SH = {"sll": 0x00, "srl": 0x02, "sra": 0x03}
 IMM = {"addiu": 0x09, "slti": 0x0A, "sltiu": 0x0B, "andi": 0x0C, "ori": 0x0D, "xori": 0x0E}
 MEM = {"lb": 0x20, "lh": 0x21, "lw": 0x23, "lbu": 0x24, "lhu": 0x25, "sb": 0x28, "sh": 0x29, "sw": 0x2B}
 BR2 = {"beq": 0x04, "bne": 0x05}
-BR1 = {"blez": (0x06, 0), "bgtz": (0x07, 0), "bltz": (0x01, 0), "bgez": (0x01, 1)}
+BR1 = {"blez": (0x06, 0), "bgtz": (0x07, 0), "bltz": (0x01, 0), "bgez": (0x01, 1), "bgezal": (0x01, 0x11)}
 MD = {"mult": 0x18, "multu": 0x19, "div": 0x1A, "divu": 0x1B}
 
 
@@ -163,7 +163,9 @@ def assemble(src, origin, extern=None):
             d = (value(a[2]) - pc - 4) >> 2
             assert -0x8000 <= d < 0x8000, "branch too far"
             emit(BR2[op] << 26 | reg(a[0]) << 21 | reg(a[1]) << 16 | (d & 0xFFFF))
-        elif op in BR1:
+        elif op in BR1 or op == "bal":
+            if op == "bal":         # pc-relative call (bgezal zero): for code that runs at a varying address
+                op, a = "bgezal", ["zero", a[0]]
             code, rt = BR1[op]
             d = (value(a[1]) - pc - 4) >> 2
             emit(code << 26 | reg(a[0]) << 21 | rt << 16 | (d & 0xFFFF))
