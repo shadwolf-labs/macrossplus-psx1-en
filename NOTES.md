@@ -29,8 +29,8 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
 ## Sound and movies
 - XA\V.XA: 32 channels, 18.9 kHz mono, 23 min = the voiced story dialogue (the dialogue pictures are its text).
 - XA\M.XA, N.XA: 8-channel stereo music. VOICES.DA = the CD-audio track 2 (~3.4 min) = the song "Voices" (no subtitles).
-- XA\M0-M8.STR: anime movies (208x160, 15 fps, 2 video + 2 audio channels each - probably two versions). M0-M7
-  ~1-2.5 min each (~14 min), M8 = opening (song + clips, 4.4 min). Whether M0-M7 have speech: to check (Whisper).
+- XA\M0-M8.STR: anime movies (208x160, 15 fps, 2 video + 2 audio channels each = two clips per file, see below).
+  M0-M7 ~1-2.5 min each per channel, M8 = opening (song + clips, 4.4 min, one stereo channel).
 
 ## Disc rebuild (phase 1, 2026-12-07)
 - tools/build_disc.py (from Game 3): a NEW copy of Track 1 with files replaced in place; grown files go into the
