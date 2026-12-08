@@ -56,6 +56,7 @@ S08_17	I'm not a kid, you know.
 S09_00	Not bad, huh?
 S09_01	Too good to waste on an exercise.
 S09_02	You just got lucky.
+S09_03	What?
 S09_04	Luck's part of skill, I guess.
 S09_05	This is only an exercise.
 S09_06	Try to avoid any danger.
@@ -74,7 +75,7 @@ S10_00	How's that?
 S10_01	That's what I can do!
 S10_02	That's not what you can do...
 S10_03	that's what my YF-19 can do.
-S10_04	Jeez...
+S10_04	Jeez... huh?
 S10_05	Listen, you!
 S10_06	You think this thing flies without a pilot?
 S10_07	Don't be so reckless!
@@ -84,6 +85,7 @@ S10_10	Worry about my body a little, too.
 S10_11	Compared to chasing the phantom dragon-bird,
 S10_12	this was nothing.
 S10_14	My old wound still hurts...
+S11_00	Chief Guld!
 S11_01	How is the YF-21 doing?
 S11_02	The plane is in top condition.
 S11_03	All that's left is for me to deliver results.
@@ -104,6 +106,7 @@ S12_00	-
 S12_01	The YF-21's limits...
 S12_02	I still can't get anywhere near them...
 S12_04	Impressive!
+S12_05	Chief Guld!
 S12_06	Handling the 21 that well while it's still being tuned...
 S12_07	Chief Guld,
 S12_08	how is the plane?
@@ -136,6 +139,7 @@ S13_16	is on our side.
 S14_00	Control to Omega 1.
 S14_01	Your flight path is erratic.
 S14_02	Please stabilize the plane.
+S14_03	Roger.
 S14_04	Impossible...
 S14_05	How could I...
 S14_06	Just watch.
@@ -216,11 +220,13 @@ S19_09	And I found Myung, too!
 S19_10	I see...
 S19_11	I never told you...
 S19_12	I'm sorry.
+S19_13	Hey!
 S19_14	Things here will be wrapped up soon.
 S19_15	I'm looking forward to a drink.
 S19_16	-
 S19_17	Sounds good!
 S19_18	To our reunion after seven years...
 S19_19	Cheers!
+S19_20	Well then...
 S19_21	I'll go on ahead.
 S19_22	Guld!
