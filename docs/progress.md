@@ -103,3 +103,6 @@ text; re-check the uncertain movie stretches (work/audio/movies_recheck.txt); re
 For the user: game-staff name readings in the credits (tools/endcredits.py CARDS) are our readings of the
 kanji - corrections welcome; "GULD GOA BOMAN" on the pilot spec sheet still pending.
 Test discs: test_vs7 (full), test_end3 (TEST ONLY: jumps to the ending after the first movie), test_j04c (yours).
+- Movie pictures scanned for burned-in text (every clip, both video channels, 1 frame a second, ffmpeg):
+  no Japanese anywhere. Only English already in the picture (MACROSS PLUS logo, a CAUTION screen, MEDICAL
+  kit, "Dedicated to you. Our future pioneers." at the end of M3). Nothing to redraw.
