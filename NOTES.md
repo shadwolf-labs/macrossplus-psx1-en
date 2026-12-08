@@ -69,3 +69,16 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   The game shows NO text for these: Practice 1 watched for 80 s (captures/m1), only HUD graphics.
   -> need new subtitles drawn by our own code when a voice sample is played (as Eiyuu no Kiseki's battle voices:
   hook the sound call, look up the sample number, draw an English line in a free screen corner).
+
+## Script dump (phase 2, 2026-12-07)
+- tools/cutlines.py: every text picture cut into rows (story 24 px, launch 14 px); identical rows merged:
+  734 distinct lines / 883 places, 8,826 Japanese characters. Read by eye (5 helpers, work/lines/ja_*.txt ->
+  lines_ja.json); 703 of 734 match the V.XA Whisper transcripts closely, the rest differ only in Whisper's spelling.
+- Story sheets: palette 0 white, 1-14 grey ramp dark->light, 15 transparent; letters anti-aliased with a dark edge,
+  left-aligned. English: subpic.story_line (Cabin Condensed Bold 15, ~40 letters per row).
+- English: script/en/story_a.tsv, story_b.tsv (debriefs H0/T04-T27), launch.tsv (I/SORTIE*; copies take the same
+  English by Japanese text, tools/insert.py). tools/fitcheck.py measures each row (max 250 px).
+- tools/insert.py NAME builds the disc with all picture text; tools/export_script.py -> script/Macross_script.xlsx.
+- The debrief scenes follow WON missions only (losing Practice 1 gives Continue / Game End: captures/m2), so they
+  need test jumps to review. Pressing RIGHT on GULD PLAY does not switch to Isamu (Isamu's story may unlock later).
+- Memory search for armor values (captures/hp1, hp2): not found yet.

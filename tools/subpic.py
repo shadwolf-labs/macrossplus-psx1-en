@@ -143,3 +143,45 @@ if __name__ == "__main__":
         for i, s in enumerate(sheets):
             out.paste(s, (0, i * 14 * 6 * 3))
         out.save(sys.argv[2])
+
+
+# ---- story-scene sheets (H0/T04-T27): rows of 24 px, left-aligned, anti-aliased letters with a dark edge.
+# Palette: 0 = white, 1..14 = grey ramp dark -> light, 15 = transparent.
+STORY_LUM = [248, 8, 32, 48, 64, 80, 104, 128, 136, 160, 176, 184, 200, 208, 232]
+
+
+def story_line(tim, text, top, fnt, pitch=24, x0=2, edge=0.55):
+    from PIL import ImageFilter
+    for y in range(top, min(top + pitch, tim.h)):
+        for x in range(tim.w):
+            tim.set(x, y, 15)
+    if not text:
+        return 0
+    w = int(fnt.getlength(text)) + 8
+    im = Image.new("L", (w, pitch), 0)
+    asc, desc = fnt.getmetrics()
+    ImageDraw.Draw(im).text((2, (pitch - asc - desc) // 2 + 1), text, fill=255, font=fnt)
+    ol = im.filter(ImageFilter.MaxFilter(3))
+    a, o = im.load(), ol.load()
+    used = 0
+    for y in range(pitch):
+        for x in range(w):
+            t, e = a[x, y] / 255, o[x, y] / 255
+            alpha = max(t, e * edge)
+            if alpha < 0.2:
+                continue
+            lum = t * 248 + (1 - t) * 8
+            idx = min(range(15), key=lambda i: abs(STORY_LUM[i] - lum))
+            X = x0 + x - 2
+            if X >= tim.w:
+                raise ValueError(f"line too wide: {text}")
+            tim.set(X, top + y, idx)
+            used = max(used, X + 1)
+    return used
+
+
+def story_preview(tim, scale=2):
+    pal = [(v, v, v) for v in STORY_LUM] + [(30, 60, 110)]
+    im = Image.new("RGB", (tim.w, tim.h))
+    im.putdata([pal[tim.get(x, y)] for y in range(tim.h) for x in range(tim.w)])
+    return im.resize((tim.w * scale, tim.h * scale), Image.NEAREST)

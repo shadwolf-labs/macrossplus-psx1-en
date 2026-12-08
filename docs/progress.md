@@ -15,3 +15,11 @@ dialogue sheets (24-px rows) are shown; scene jumps for review.
 ## 2026-12-07 - In-game voices
 - V.XA = voices of the picture-text scenes (already subtitled by the game). In-mission voices = ~120 lines in the
   stage sound banks S07-S20, no text in the game (Practice 1 checked): new subtitles needed (PLAN phase 6).
+
+## 2026-12-07 - Phase 2: script dump + first full translation of the picture text
+- 734 distinct lines transcribed and checked against the voices; all 883 picture rows translated (3 helpers,
+  docs/translation_brief.md, every row fits). test_t2 = all picture text in English; Guld's launch checked on screen.
+- Spreadsheet script/Macross_script.xlsx: Debriefs, Launch, Movies (Whisper drafts), Mission voices (drafts).
+- Unsure lines from translation (for the review): H0/T13 0:3 (sentence breaks off), H0/T15 1:7-2:0 (row order),
+  かわいこちゃん = "baby" to the plane / "cutie" to Yang (T24, T25), 竜鳥 pun (T17 1:0-1:2), I/SORTIEI4 1:6 (dots row).
+- Next: jumps to the debrief scenes (find the story-progress variable or the code that picks H0/Txx), then reviews.
