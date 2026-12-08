@@ -59,3 +59,9 @@ Never part of the release. Reverse: just don't build them.
 - Where the block lives: its own sectors in the free space at the end of the data track, registered as the
   unused file number $40F; a 56-byte loader in the program (in libgpu's "GPU timeout" message, printed only if
   the GPU hangs) loads it after HARA2 handles T37. Reverse: as above.
+
+## 2026-12-08 GULD GOA BOMAN -> BOWMAN (user decision)
+- The only occurrence: the pilot spec sheet picture H0/T00 $5B228, shown on the Story mode GULD PLAY screen.
+  tools/bowman.py: W = the sheet's own M upside down (the font has no W); the screen edge cuts the name at x 83,
+  so five letters lose one of their two identical stroke columns to fit. Seen on screen: captures/bowman_onscreen.png.
+  Reverse: remove the bowman lines from tools/insert.py files().
