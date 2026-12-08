@@ -112,3 +112,4 @@ Test discs: test_vs7 (full), test_end3 (TEST ONLY: jumps to the ending after the
   only effects/breathing (models invent words on them).
 - Menus checked on test_vs7 (main menu, Key Setting, Sound Volume, Movie Viewer): all English; the control-room
   callout subtitles show on every menu screen (captures/opt, snd, mov).
+- Pause menu: just PAUSE (English), captures/pause/sheet.png.
