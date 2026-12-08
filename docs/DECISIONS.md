@@ -76,3 +76,8 @@ Never part of the release. Reverse: just don't build them.
   Katsufumi Haryu, Koji Morimoto, Shuichi Kakesu); game staff and names not on ANN = our readings (see
   progress.md for the uncertain ones). Corrections: "Graphic Data" -> Graphic Chief, Atsuhiro -> Toshihiro
   Hirosawa; CG has a name (Yoshito Kuwa); backgrounds split by studio at their own headings.
+
+## 2026-12-08 Movie subtitles moved up (user: "subtitles are cut off at the bottom of the screen")
+- Story clips: the picture is drawn at y 12 instead of 28 (movie table entries 0-15), the MACROSS PLUS logo under
+  it moved up by the same 16 lines, and the English lines at y 190/207 (were 202/220). The text now ends at line
+  ~223 of 240, inside what a TV / DuckStation shows. Reverse: PICY = 28 and YS = (202, 220) in tools/moviesubs.py.

@@ -136,3 +136,7 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   (~3:51-3:55 after power-on, right after the "Guld!" subtitle); M1_a0 0:46-0:51 (~2:21-2:26 after power-on).
 - Test discs: test_vs9 (full, current), test_end4 (TEST ONLY: ending after the first movie), test_m7a0 and
   test_m1a0 (TEST ONLY), test_j04c (yours). vs8 and end3 deleted.
+- Movie subtitles were cut off at the bottom in DuckStation (and would be on a TV): the clip picture, logo and
+  English all moved up 16 lines; checked in PCSX-Redux on M7_a0 and a 2-line line in the boot movie. New discs:
+  test_vs10 (full), test_m7b / test_m1b (movie checks, replace test_m7a0 / test_m1a0). test_end4 still has the old
+  subtitle position (only used for the staff roll).

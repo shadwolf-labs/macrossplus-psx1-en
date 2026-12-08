@@ -3,7 +3,7 @@ r"""Movie subtitles: English drawn in the black strip under the anime picture (P
 The movie overlay MOVIE.BIN runs at $80050000 (reloaded from disc before every movie). It is Sony's sample STR
 player: PlayStr($80050114, a0 = entry of the movie table $80052580, 36 bytes each: name, 24-bit, ?, last frame,
 x 56, y 28, 320, 240, channel). Story clips (entries 0-15) are 24-bit pictures at (56, 28) in two frame buffers
-(y 0 and 240); the strip y 198-239 under the picture stays black. The graphics chip cannot draw on a 24-bit
+(y 0 and 240); the strip under the picture stays black (the picture is moved up to y 12, see PICY). The graphics chip cannot draw on a 24-bit
 screen, so the English is rendered by our code into 24-bit pixel lines (300 x 16, grey levels) and uploaded with
 LoadImage into that strip of each frame buffer.
 
@@ -50,7 +50,9 @@ VLCTOP = 0x800B37D0
 LW, LH = 300, 16                 # line: pixels, rows
 LBYTES = LW * LH * 3             # 14,400
 X0 = 10                          # screen x of the line
-YS = (202, 220)                  # screen y of the two lines (picture ends at 197)
+PICY = 12                        # story clips drawn at y 12 instead of 28 (table entries 0-15): the English then
+                                 # ends at line 223, inside what a TV shows (at 28 it reached 236 and was cut off)
+YS = (190, 207)                  # screen y of the two lines (picture now ends at 188)
 FPS = 15
 FONT = ("CabinCondensed-Bold.ttf", 17)
 LEVELS = (0, 96, 176, 255)
@@ -524,17 +526,26 @@ BSS_END = 0x800D37E4             # range $80053760-$800D37E4 would wipe our tail
 
 def files(log=print):
     mv = build(log)
+    exe = bytearray(open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
+    o = CLEARTAB - 0x801B6800
+    assert struct.unpack_from("<II", exe, o) == (0x80053760, (BSS_END - 0x80053760) // 4)
+    struct.pack_into("<II", exe, o, TAIL_END, (BSS_END - TAIL_END) // 4)
+    mv = bytearray(mv)
+    for k in range(16):                         # story clips: picture higher, room for the English below it
+        q = TABLE - BASE + k * 36 + 5 * 4
+        assert struct.unpack_from("<II", mv, q - 4) == (56, 28), k
+        struct.pack_into("<I", mv, q, PICY)
+    for a, y in ((0x800502E8, 188), (0x80050304, 428)):   # MACROSS PLUS logo (LoadImage x 252, y, 150 x 11) under
+        q = a - BASE                                        # the picture, in both frame buffers: up by as much
+        assert struct.unpack_from("<I", mv, q)[0] == 0x24060000 | y, hex(a)
+        struct.pack_into("<I", mv, q, 0x24060000 | (y - (28 - PICY)))
     if TEST_OPENING is not None:
         mv = bytearray(mv)
         o = TABLE - BASE
         mv[o + 16 * 36:o + 17 * 36] = mv[o + TEST_OPENING * 36:o + (TEST_OPENING + 1) * 36]
         mv = bytes(mv)
         log(f"TEST: opening plays entry {TEST_OPENING}")
-    exe = bytearray(open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
-    o = CLEARTAB - 0x801B6800
-    assert struct.unpack_from("<II", exe, o) == (0x80053760, (BSS_END - 0x80053760) // 4)
-    struct.pack_into("<II", exe, o, TAIL_END, (BSS_END - TAIL_END) // 4)
-    return {FILE: mv, "SLPS_027.91": bytes(exe)}
+    return {FILE: bytes(mv), "SLPS_027.91": bytes(exe)}
 
 
 if __name__ == "__main__":
