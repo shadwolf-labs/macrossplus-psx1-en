@@ -9,6 +9,7 @@ for fr, k in string.gmatch(os.getenv("YM_PRESS") or "", "(%d+):(%a+)") do p[#p +
 local s0, s1 = tonumber(os.getenv("YM_S0") or "1800"), tonumber(os.getenv("YM_S1") or "2600")
 for f = s0, s1, tonumber(os.getenv("YM_EVERY") or "60") do p[#p + 1] = { frame = f, shot = string.format("s%05d", f) } end
 if os.getenv("YM_DUMPAT") then p[#p + 1] = { frame = tonumber(os.getenv("YM_DUMPAT")), dump = "d" } end
+if os.getenv("YM_STATEAT") then p[#p + 1] = { frame = tonumber(os.getenv("YM_STATEAT")), state = "st" } end
 p[#p + 1] = { frame = s1 + 1, quit = true }
 table.sort(p, function(a, b) return a.frame < b.frame end)
 return p

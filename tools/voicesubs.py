@@ -19,10 +19,10 @@ Hooks:
                         the sample's line, its length and the start time (VSync counter $801F2E94) and remembers
                         itself in VARS (CURBLK). Runs in the sound interrupt: t-registers only.
   $801C2558/$801C255C   GsDrawOt: `lw a0,16(a0); jal DrawOTag` -> `jal SUBDRAW; nop`: a0 = the GsOT. SUBDRAW undoes
-                        last frame's change to a list, then (CURBLK with magic) runs the block's DRAW: while a line
+                        the last change if it is in this list, then (CURBLK with magic) runs the block's DRAW: while a line
                         is due, draws it (once) into a 4-bit 256x22 picture, sends it to video memory (960,432),
-                        palette (960,464), and links a sprite at the end of the frame's list (walk from ot->org to
-                        the end mark); then DrawOTag(ot->tag) as before.
+                        palette (960,464), and inserts a sprite right after the list's own last entry org[0]
+                        (not after its closing packet: libgs shares and moves that one, GsSortOt); then DrawOTag(ot->tag) as before.
 Shown from the key-on for the sample's length + 0.4 s (at least 1.25 s), or until the next line of that bank.
 """
 import json
@@ -42,9 +42,10 @@ KEYON = 0x801DEBA0
 HOOKS_KEYON = (0x801DDDEC, 0x801DCA24)
 GSDRAWOT_LW = 0x801C2558      # lw a0,16(a0) ; next word: jal DrawOTag
 DRAWOTAG, LOADIMAGE, VSYNC = 0x801BCC20, 0x801BC8D8, 0x801F2E94
+DRAWENV = 0x801EBDE4          # libgpu's copy of the last PutDrawEnv (clip RECT, offset x, y)
 TVX, TVY, TCX, TCY = 960, 432, 960, 464   # free in every video memory snapshot (NOTES.md)
 TW, TH = 256, 22              # picture: 2 lines of the small font with outline
-SX, SY = 32, 166              # on screen (320 x 240): centred, above the weapon list and armour bars
+SX, SY = 32, 166              # on screen (320 x 240, from the clip corner): centred, above the weapon list and armour bars
 WRAP = 246
 HOLD, MINF = 24, 75           # frames after the sample / at least
 
@@ -78,10 +79,17 @@ STUB_DRAW = r"""
 SUBDRAW:                    # a0 = GsOT (replaces `lw a0,16(a0); jal DrawOTag` in GsDrawOt)
     lui t0, %hi(VARS)
     addiu t0, t0, %lo(VARS)
-    lw t1, 4(t0)            # undo last frame's link if that item still points at our sprite
+    lw t1, 4(t0)            # last change: undone only if it is in THIS list (a list is drawn again only after
+    lw t5, 4(a0)            # its last drawing is over; the game queues 2 lists a frame without waiting)
+    lw t6, 0(a0)
+    sltu t3, t1, t5
+    bne t3, zero, SD_1
+    addiu t7, zero, 4
+    sllv t6, t7, t6
+    addu t6, t6, t5
+    sltu t3, t1, t6
+    beq t3, zero, SD_1
     lw t2, 12(t0)
-    beq t1, zero, SD_1
-    nop
     lw t3, 0(t1)
     lw t4, 8(t0)
     bne t3, t2, SD_0
@@ -175,37 +183,62 @@ DR_HAVE:
     beq t1, zero, DR_ADD
     nop
     addiu t2, s1, %lo(SPRB)
-DR_ADD:
-    lw t3, 20(sp)
-    nop
-    lw t3, 4(t3)            # ot->org: walk to the end mark from there
-    lui t5, 0x00ff
+DR_ADD:                     # screen position: relative to the drawing offset of the current drawing environment
+    lui t0, %hi(DRAWENV)    # (libgpu's copy from PutDrawEnv: clip x, y, w, h, offset x, y; missions: 160, 120)
+    lh t3, %lo(DRAWENV)(t0)
+    lh t4, %lo(DRAWENV+8)(t0)
+    lh t5, %lo(DRAWENV+2)(t0)
+    lh t6, %lo(DRAWENV+10)(t0)
+    subu t4, t4, t3         # dx
+    subu t6, t6, t5         # dy
+    addiu t3, zero, SX
+    subu t3, t3, t4         # x0
+    addiu t5, zero, SY
+    subu t5, t5, t6         # y0
+    sh t3, 8(t2)
+    sh t5, 10(t2)
+    sh t5, 18(t2)
+    sh t3, 24(t2)
+    addiu t3, t3, TW
+    addiu t5, t5, TH
+    sh t3, 16(t2)
+    sh t5, 26(t2)
+    sh t3, 32(t2)
+    sh t5, 34(t2)
+                            # insert the sprite right after the list's own entry org[0] (drawn after
+    lw t3, 20(sp)           # every other entry; the game resets the entries each frame; undone next frame anyway).
+    lui t5, 0x00ff          # Never after the list's closing packet: libgs moves/shares that one (GsSortOt).
+    lw t3, 4(t3)            # ot->org: entry 0 is drawn last (the list starts at ot->tag = the top entry)
     ori t5, t5, 0xffff
-    lui t9, 0x8000
-    ori t8, zero, 20000     # (guard against a broken list)
-DA_L:
-    lw t4, 0(t3)
-    addiu t8, t8, -1
-    beq t8, zero, DR_GO
-    and t6, t4, t5
-    beq t6, t5, DA_END
+    lw t4, 0(t3)            # its tag
+    addiu t6, s1, %lo(SPRA)
+    and t7, t4, t5          # its next item
+    and t6, t6, t5
+    beq t7, t6, DA_SKIP     # (one of ours, from a list that was not reset: skip it)
+    addiu t6, s1, %lo(SPRB)
+    and t6, t6, t5
+    bne t7, t6, DA_LINK
     nop
-    b DA_L
-    or t3, t6, t9
-DA_END:
-    lui t7, 0x09ff
-    ori t7, t7, 0xffff
-    sw t7, 0(t2)            # our sprite ends the list
+DA_SKIP:
+    lui t6, 0x8000
+    or t6, t7, t6
+    lw t7, 0(t6)
+    nop
+    and t7, t7, t5
+DA_LINK:
+    lui t6, 0x0900
+    or t6, t6, t7
+    sw t6, 0(t2)            # our sprite -> the old next item
     lui t7, %hi(VARS)
     addiu t7, t7, %lo(VARS)
-    sw t3, 4(t7)            # remember the item we change (undone next frame)
+    sw t3, 4(t7)            # remember the entry we change (undone next frame)
     sw t4, 8(t7)
     and t8, t2, t5
     lui t9, 0xff00
     and t4, t4, t9
     or t4, t4, t8
     sw t4, 12(t7)
-    sw t4, 0(t3)            # the old last item -> our sprite
+    sw t4, 0(t3)            # org[0] -> our sprite
 DR_GO:
     lw a0, 20(sp)
     lw ra, 16(sp)
@@ -397,7 +430,7 @@ VTAB:
 def consts():
     v0 = TVY - 256
     return dict(MAGHI=MAGIC >> 16, MAGLO=MAGIC & 0xFFFF, KEYON=KEYON, DRAWOTAG=DRAWOTAG, LOADIMAGE=LOADIMAGE,
-                VSYNC=VSYNC, VARS=VARS, MAGIC=MAGIC, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TWH=TW // 4, TH=TH,
+                VSYNC=VSYNC, DRAWENV=DRAWENV, VARS=VARS, MAGIC=MAGIC, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TWH=TW // 4, TH=TH,
                 TW=TW, TWORDS=TW * TH // 8, TBYTES=TW * TH // 2, SX=SX, SY=SY, SX2=SX + TW, SY2=SY + TH,
                 TUV0=v0 << 8, TUV1=(TW - 1) | v0 << 8, TUV2=(v0 + TH - 1) << 8, TUV3=(TW - 1) | (v0 + TH - 1) << 8,
                 TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4))

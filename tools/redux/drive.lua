@@ -64,7 +64,8 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                 f:write(ram, 2 * 1024 * 1024)
                 f:close()
                 save(s.dump .. ".vram", PCSX.GPU.getVRAM())
-                print(string.format("F%d dump %s", frame, s.dump))
+                local r = PCSX.getRegisters()
+                print(string.format("F%d dump %s pc=%08x ra=%08x sp=%08x", frame, s.dump, tonumber(r.pc), tonumber(r.GPR.n.ra), tonumber(r.GPR.n.sp)))
             end
             if s.peek then
                 local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())
