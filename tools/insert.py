@@ -1,6 +1,8 @@
 """Build a test disc with the English text pictures.
 
-  python -X utf8 tools/insert.py NAME          -> test_NAME/Macross_NAME.cue
+  python -X utf8 tools/insert.py NAME                 -> test_NAME/Macross_NAME.cue
+  python -X utf8 tools/insert.py NAME --debrief 5      -> TEST ONLY jump disc: every mission is skipped and the
+      debrief scene H0/T05 follows each launch (4-15 Guld, 16-27 Isamu). Never release a jump disc.
 
 English: script/en/*.tsv (FILE<TAB>TIM:ROW<TAB>English, see docs/translation_brief.md). The launch-scene copies
 (H0/T28-29, H1/T30-35) take the English of the same Japanese line in I/SORTIE*.BIN. The Japanese of each row
@@ -90,5 +92,27 @@ def files(log=print):
     return {f: translate_file(f, tims) for f, tims in english_rows(log).items()}
 
 
+def patch(raw, off, old, new):
+    assert struct.unpack_from("<I", raw, off)[0] == old, hex(off)
+    struct.pack_into("<I", raw, off, new)
+
+
+def debrief_jump(out, k):
+    """Test only. Main loop ($801B8684 jal run-mission -> nop): the story goes straight from the stage movie to
+    the debrief (mode 4, overlay HARA1). HARA1 loads H0/T(0x104 + n) for Guld, T(0x110 + n) for Isamu, with
+    n = byte $801F3B34 and pilot = byte $801F3AC8: both reads become constants."""
+    assert 4 <= k <= 27
+    pilot, n = (0, k - 4) if k < 16 else (1, k - 16)
+    exe = bytearray(out.get("SLPS_027.91") or open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
+    patch(exe, 0x801B8684 - 0x801B6800, 0x0C06E2AA, 0)
+    h1 = bytearray(out.get("P/HARA1.BIN") or open(os.path.join(paths.DISCDIR, "P/HARA1.BIN"), "rb").read())
+    patch(h1, 0x208, 0x90423B34, 0x24020000 | n)   # lbu v0,$3B34(v0) -> addiu v0,zero,n
+    patch(h1, 0x230, 0x90423AC8, 0x24020000 | pilot)   # lbu v0,$3AC8(v0) -> addiu v0,zero,pilot
+    out["SLPS_027.91"], out["P/HARA1.BIN"] = bytes(exe), bytes(h1)
+
+
 if __name__ == "__main__":
-    print(build(sys.argv[1], files(), log=lambda s: None))
+    out = files()
+    if "--debrief" in sys.argv:
+        debrief_jump(out, int(sys.argv[sys.argv.index("--debrief") + 1]))
+    print(build(sys.argv[1], out, log=lambda s: None))

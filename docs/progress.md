@@ -23,3 +23,7 @@ dialogue sheets (24-px rows) are shown; scene jumps for review.
 - Unsure lines from translation (for the review): H0/T13 0:3 (sentence breaks off), H0/T15 1:7-2:0 (row order),
   かわいこちゃん = "baby" to the plane / "cutie" to Yang (T24, T25), 竜鳥 pun (T17 1:0-1:2), I/SORTIEI4 1:6 (dots row).
 - Next: jumps to the debrief scenes (find the story-progress variable or the code that picks H0/Txx), then reviews.
+- Found how the story picks scenes (NOTES.md "Story flow"); jump discs for debriefs work (j04 played in full).
+- Debrief text box is narrower than the picture: limit now 195 px, 32 rows shortened, all 729 fit.
+- Test discs: test_t3 (all picture text, review disc), test_j04 (jump to debrief T04). t2, j05 deleted.
+- Next: first review (Guld launch 1 + debrief T04); then movie subtitles (phase 5).

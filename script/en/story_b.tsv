@@ -4,7 +4,7 @@ H0/T16.BIN	0:1	The exercise results are in.
 H0/T16.BIN	0:2	Looks like you did pretty well.
 H0/T16.BIN	0:3	Well, obviously.
 H0/T16.BIN	0:4	Come on, hurry up and show me.
-H0/T16.BIN	0:5	The plane's data analysis is done, too.
+H0/T16.BIN	0:5	The plane's data is analyzed too.
 H0/T16.BIN	0:6	Please look at the screen.
 H0/T16.BIN	0:7	Looking good, looking good.
 H0/T16.BIN	0:8	You're too much, baby.
@@ -14,12 +14,12 @@ H0/T16.BIN	1:1	Our YF-19...
 H0/T16.BIN	1:2	Right?
 H0/T16.BIN	1:3	...Well,
 H0/T16.BIN	1:4	let's leave it at that.
-H0/T17.BIN	0:0	Good work. You seem in great shape,
+H0/T17.BIN	0:0	Good work. You're in great shape,
 H0/T17.BIN	0:1	Lieutenant Dyson.
 H0/T17.BIN	0:2	Of course. I'm always in top form.
 H0/T17.BIN	0:3	The plane's data analysis is done.
 H0/T17.BIN	0:4	Seems you're not all talk after all.
-H0/T17.BIN	0:5	So, wanna test my body tonight, too?
+H0/T17.BIN	0:5	So, wanna test my body tonight?
 H0/T17.BIN	0:6	...Idiot.
 H0/T17.BIN	0:7	Whoo! Not bad at all!
 H0/T17.BIN	0:8	The results are good, all right.
@@ -29,7 +29,7 @@ H0/T17.BIN	1:1	and leave it all to me.
 H0/T17.BIN	1:2	...Relaxing aside,
 H0/T17.BIN	1:3	please keep this up next time.
 H0/T18.BIN	0:0	Good results, Isamu.
-H0/T18.BIN	0:1	I've changed my opinion of you a bit.
+H0/T18.BIN	0:1	I think better of you now.
 H0/T18.BIN	0:2	Hey, hey.
 H0/T18.BIN	0:3	If you changed your opinion,
 H0/T18.BIN	0:4	what did you think of me before?
@@ -43,7 +43,7 @@ H0/T18.BIN	1:1	Oho.
 H0/T18.BIN	1:2	Not bad at all.
 H0/T18.BIN	1:3	Guess the YF-19 is mine now.
 H0/T18.BIN	1:4	No way!
-H0/T18.BIN	1:5	No matter how good your results are,
+H0/T18.BIN	1:5	However good your results are,
 H0/T18.BIN	1:6	I'm not handing over the YF-19.
 H0/T18.BIN	1:7	Fine, fine.
 H0/T18.BIN	1:8	If you won't hand it over, I'll take it!
@@ -77,7 +77,7 @@ H0/T19.BIN	2:5	What?
 H0/T19.BIN	2:6	But that's...
 H0/T19.BIN	2:7	I understand...
 H0/T19.BIN	2:8	Hm?
-H0/T19.BIN	2:9	What's wrong? Did something happen?
+H0/T19.BIN	2:9	What's wrong? What happened?
 H0/T19.BIN	3:0	It's terrible...
 H0/T19.BIN	3:1	They say the YF-19 and 21 tests
 H0/T19.BIN	3:2	have been cancelled!
@@ -129,8 +129,8 @@ H0/T22.BIN	0:6	based on the exercise results.
 H0/T22.BIN	0:7	Not good, not bad, huh?
 H0/T22.BIN	0:8	This is no time
 H0/T22.BIN	0:9	to be saying that.
-H0/T22.BIN	1:0	The YF-19's maximum performance
-H0/T22.BIN	1:1	is still unknown, going by
+H0/T22.BIN	1:0	The YF-19's true limits
+H0/T22.BIN	1:1	are still unknown, going by
 H0/T22.BIN	1:2	the exercise results so far!
 H0/T22.BIN	1:3	So she's still got power to spare.
 H0/T22.BIN	1:4	Just you wait, baby.
@@ -140,7 +140,7 @@ H0/T22.BIN	1:7	Honestly...
 H0/T22.BIN	1:8	That would be ideal, but...
 H0/T23.BIN	0:0	Isamu, the exercise results are in.
 H0/T23.BIN	0:1	Whew...
-H0/T23.BIN	0:2	Guess that's what I get, fresh off sick leave.
+H0/T23.BIN	0:2	Well, I'm fresh off sick leave.
 H0/T23.BIN	0:3	True... but these aren't bad results.
 H0/T23.BIN	0:4	Plane data analysis complete.
 H0/T23.BIN	0:5	Take a look.
@@ -164,7 +164,7 @@ H0/T23.BIN	2:2	The tests...
 H0/T23.BIN	2:3	They say the 19 and 21 tests
 H0/T23.BIN	2:4	have been cancelled!
 H0/T23.BIN	2:5	...What?!
-H0/T24.BIN	0:0	I'm disappointed, Lieutenant Dyson.
+H0/T24.BIN	0:0	You disappoint me, Lt. Dyson.
 H0/T24.BIN	0:1	To think this is all you've got.
 H0/T24.BIN	0:2	Hey, hey, isn't that a little harsh
 H0/T24.BIN	0:3	right off the bat?
@@ -250,10 +250,10 @@ H0/T26.BIN	2:2	I said I know, didn't I?
 H0/T26.BIN	2:3	Just keep quiet!
 H0/T26.BIN	2:4	...I know.
 H0/T26.BIN	2:5	I know it's my fault...
-H0/T26.BIN	2:6	......Anyway, next time, please.
+H0/T26.BIN	2:6	...Anyway, next time, please.
 H0/T26.BIN	2:7	Yeah... leave it to me.
 H0/T26.BIN	2:8	I can't let it end like this.
-H0/T27.BIN	0:0	Isamu, honestly, these results are bad.
+H0/T27.BIN	0:0	Isamu, frankly, these are bad.
 H0/T27.BIN	0:1	Even fresh off sick leave...
 H0/T27.BIN	0:2	I don't want to think this is
 H0/T27.BIN	0:3	all you've got, Isamu...
@@ -276,7 +276,7 @@ H0/T27.BIN	1:9	you know... stuff like that.
 H0/T27.BIN	2:0	It's way worse than "not quite."
 H0/T27.BIN	2:1	It's the absolute worst!
 H0/T27.BIN	2:2	...This is bad.
-H0/T27.BIN	2:3	At this rate, settling things with Guld...
+H0/T27.BIN	2:3	At this rate, beating Guld...
 H0/T27.BIN	2:4	is the least of my worries.
 H0/T27.BIN	2:5	My YF-19's future
 H0/T27.BIN	2:6	is pitch black.
@@ -285,7 +285,7 @@ H0/T27.BIN	2:8	The 19 really has no future now.
 H0/T27.BIN	2:9	What?
 H0/T27.BIN	3:0	As of today, the YF-19 and 21
 H0/T27.BIN	3:1	tests are cancelled...
-H0/T27.BIN	3:2	They say the drone being built on Earth,
+H0/T27.BIN	3:2	They say the drone from Earth,
 H0/T27.BIN	3:3	the "Ghost X-9,"
 H0/T27.BIN	3:4	has been chosen instead...
 H0/T27.BIN	3:5	A drone?!

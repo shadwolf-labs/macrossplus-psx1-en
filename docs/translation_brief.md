@@ -24,7 +24,8 @@ header, e.g. `H0/T05.BIN`). Lines starting with # are comments.
 (natural break). Never move text between unrelated rows, never leave a row empty that has Japanese.
 
 ## Fit rules (run `python -X utf8 tools\fitcheck.py script\en\X.tsv` and fix every problem)
-- Each row is at most 250 pixels: about 40 letters in debrief scenes, about 42 in launch scenes. Rephrase
+- Each row has a pixel limit: debrief rows 195 px (about 32 letters - they show in a dialogue box), launch
+  rows 250 px (about 42 letters). Rephrase
   rather than overflow. The checker measures the real font.
 - Only these characters: A-Z a-z 0-9 space . , ' " ! ? - : ; ( ) % & /. Write "..." for 『……』 pauses (no
   ellipsis character), plain quotes for 『』「」, no em dash, no accents, no curly quotes.

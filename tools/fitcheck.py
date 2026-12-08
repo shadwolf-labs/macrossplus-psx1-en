@@ -3,7 +3,7 @@
   python -X utf8 tools/fitcheck.py script/en/story.tsv [more.tsv ...]
 
 TSV format (UTF-8): FILE<TAB>TIM:ROW<TAB>English   (lines starting with # are comments)
-Story scenes (H0/T04-T27): Cabin Condensed Bold 15, up to 250 px. Launch scenes: DejaVu Sans Bold 10, up to 250 px
+Story scenes (H0/T04-T27): Cabin Condensed Bold 15, up to 195 px (about 32 letters). Launch scenes: DejaVu Sans Bold 10, up to 250 px
 (the outline adds 2 px). Allowed characters: A-Z a-z 0-9 space . , ' " ! ? - : ; ( ) % & / ... (three dots).
 """
 import json
@@ -16,7 +16,8 @@ import paths
 import subpic
 from insert import COPIES
 
-MAXW = 250
+MAXW = 250          # launch rows (centred under the picture)
+MAXW_STORY = 195    # debrief rows: the dialogue box shows x 100-300 of the screen (captures/j05/zoom2.png)
 ALLOWED = re.compile(r"^[A-Za-z0-9 .,'\"!?\-:;()%&/]*$")
 
 
@@ -65,8 +66,9 @@ def main():
             continue
         fnt = story if is_story(k[0]) else launch
         w = fnt.getlength(text) + (2 if not is_story(k[0]) else 1)
-        if w > MAXW:
-            print(f"TOO WIDE ({w:.0f} px > {MAXW})", *k, text)
+        lim = MAXW_STORY if is_story(k[0]) else MAXW
+        if w > lim:
+            print(f"TOO WIDE ({w:.0f} px > {lim})", *k, text)
             problems += 1
         if not ALLOWED.match(text.replace("...", "")):
             print("BAD CHARACTER", *k, text)

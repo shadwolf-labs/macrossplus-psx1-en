@@ -82,3 +82,17 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
 - The debrief scenes follow WON missions only (losing Practice 1 gives Continue / Game End: captures/m2), so they
   need test jumps to review. Pressing RIGHT on GULD PLAY does not switch to Isamu (Isamu's story may unlock later).
 - Memory search for armor values (captures/hp1, hp2): not found yet.
+
+## Story flow, file numbers, debrief jumps (2026-12-07)
+- Files are loaded by number = group*256 + entry (wrapper $801B8E70 -> $801B8F60; async $801B91A8). The game looks
+  every name up once at boot into position tables; table pointers at $801EA950 (group 0 $801E9E10, 1 $801EA540
+  = H0/T00.., 2, 3 $801EA770 = I/.., 4 $801EA860 = P/..). H0/T04 = $104, I/SORTIEG1 = $301, P/HARA1 = $40B.
+- Overlays: $801B8A60(file $4xx) loads P/ overlay to $8012A000 and calls its entry. INITM ($406) lives at $800E0000.
+- Story state: mode byte $801F3B62 (3 = launch + mission, 4 = debrief, 7 = next), pilot $801F3AC8 (0 Guld,
+  1 Isamu), stage $801F3B0A (halfword), result $801F3B20 (0 = won; stage+1 after a win), debrief number $801F3B34.
+- Launch scene: INITM $800E0C94 loads $300 + pilot*4 + stage + 1 (I/SORTIEG1-4, SORTIEI1-4).
+- Debrief (overlay HARA1): file $104 + n (Guld, T04-T15) or $110 + n (Isamu, T16-T27); n = stage + 4*grade
+  (table at HARA1+$D898; grade from score >= 100 / < -79 / between). Rows shown 1-3 at a time in a dialogue box
+  with a portrait; CIRCLE advances. Box shows screen x 100-300: debrief rows max 195 px (fitcheck.py).
+- Jump discs (test only): insert.py NAME --debrief K nops the run-mission call ($801B8684) and makes HARA1 read
+  constants for n and pilot. NEW GAME -> GULD PLAY -> stage movie -> debrief T(K), repeating. Checked: j04, j05.
