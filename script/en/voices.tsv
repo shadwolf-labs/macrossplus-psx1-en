@@ -20,3 +20,207 @@ S00_33	Motion control on pulse link. Sensory and visual filters active.
 S00_34	General Galaxy staff, begin the final checklist.
 S00_35	Thermonuclear turbine engines, checklist GL1 to GQ7: all green.
 S00_36	Fighter, GERWALK, Battroid: transformation system normal.
+# S07-S19 = mission voices, one bank per stage (S20 repeats S07: same samples, same English). "-" = no subtitle.
+S07_00	Lieutenant Dyson!
+S07_01	I know it's your first exercise, but...
+S07_02	quit fooling around!
+S07_03	C'mon, try to understand.
+S07_04	This is a message for you.
+S07_05	Sweetheart.
+S07_07	Honestly...
+S07_08	My YF-19 isn't a toy, you know!
+S07_09	Take this more seriously!
+S07_10	Eagle 1!
+S07_11	You're acting without orders far too much.
+S07_12	Take this seriously!
+S07_13	Yeah, yeah.
+S07_14	I know.
+S07_15	You senile old man.
+S07_16	What was that!?
+S08_01	Did you see that,
+S08_02	sweetheart?
+S08_03	Yes, yes, I saw it all, you little rascal.
+S08_04	Now behave yourself.
+S08_05	-
+S08_06	Here we go!
+S08_07	-
+S08_08	That's one big junk heap.
+S08_09	Got you!
+S08_10	Take that, you scrap heap!
+S08_11	Here I go!
+S08_12	Dragon-bird Special!
+S08_14	What do you think you're doing!?
+S08_15	Stop imitating a dragon-bird!
+S08_16	Take better care of my 19!
+S08_17	I'm not a kid, you know.
+S09_00	Not bad, huh?
+S09_01	Too good to waste on an exercise.
+S09_02	You just got lucky.
+S09_04	Luck's part of skill, I guess.
+S09_05	This is only an exercise.
+S09_06	Try to avoid any danger.
+S09_07	Not about you!
+S09_08	I'm worried about the plane!
+S09_09	For the honor of my YF-19...
+S09_10	please!
+S09_11	Jeez.
+S09_12	I want to wrap this up fast...
+S09_13	and go on a date with a cutie.
+S09_14	One down!
+S09_15	Piece of cake!
+S09_16	I'll be fine!
+S09_17	I'm immortal, remember?
+S10_00	How's that?
+S10_01	That's what I can do!
+S10_02	That's not what you can do...
+S10_03	that's what my YF-19 can do.
+S10_04	Jeez...
+S10_05	Listen, you!
+S10_06	You think this thing flies without a pilot?
+S10_07	Don't be so reckless!
+S10_08	Think about the plane a little more!
+S10_09	Hey, hey!
+S10_10	Worry about my body a little, too.
+S10_11	Compared to chasing the phantom dragon-bird,
+S10_12	this was nothing.
+S10_14	My old wound still hurts...
+S11_01	How is the YF-21 doing?
+S11_02	The plane is in top condition.
+S11_03	All that's left is for me to deliver results.
+S11_04	Bowman!
+S11_05	So far, the results are as expected.
+S11_06	Keep up the good work.
+S11_07	This is only a warm-up,
+S11_08	Colonel Millard.
+S11_09	Allow me to show you the YF-21's true power.
+S11_11	It may be an exercise, but...
+S11_12	enemies this weak are a joke.
+S11_13	I can't believe...
+S11_14	they're giving me this much trouble...
+S11_15	Tougher than I expected...
+S11_16	My brainwaves...
+S11_17	I must keep them steadier...
+S12_00	-
+S12_01	The YF-21's limits...
+S12_02	I still can't get anywhere near them...
+S12_04	Impressive!
+S12_06	Handling the 21 that well while it's still being tuned...
+S12_07	Chief Guld,
+S12_08	how is the plane?
+S12_09	It's fine!
+S12_10	Look forward to the results of the exercise.
+S12_11	All shots evaded!
+S12_12	Unbelievable.
+S12_13	Relative speed is exceeding projections!
+S12_14	Interesting.
+S12_16	I can't afford...
+S12_17	to go down here.
+S12_18	I thought you'd put up a fight,
+S12_19	but you're all show.
+S13_00	Bowman.
+S13_01	A splendid attack.
+S13_02	So this is the power of brainwave control.
+S13_03	Thank you, Colonel.
+S13_04	However...
+S13_05	the YF-21's potential will grow much further.
+S13_06	Chief Bowman!
+S13_07	Are you all right?
+S13_08	I'm fine.
+S13_09	This won't bring me down.
+S13_10	Chief Guld!
+S13_11	Brainwave sync rate 95.7%!
+S13_12	That's the highest value yet!
+S13_13	Did something good happen?
+S13_15	Perhaps Lady Luck...
+S13_16	is on our side.
+S14_00	Control to Omega 1.
+S14_01	Your flight path is erratic.
+S14_02	Please stabilize the plane.
+S14_04	Impossible...
+S14_05	How could I...
+S14_06	Just watch.
+S14_07	I'll show him...
+S14_08	what I can really do.
+S14_09	When this exercise is over,
+S14_10	things between him and me will be settled.
+S14_11	-
+S14_12	I can't afford to go down here!
+S14_13	Bowman.
+S14_14	Your rivalry with the YF-19 is worth watching.
+S14_15	With respect, Colonel,
+S14_16	against the 19 he flies...
+S14_17	we can't possibly lose.
+S15_00	-
+S15_01	Always getting...
+S15_02	in my way!
+S15_03	-
+S15_04	The one getting in the way...
+S15_05	is you!
+S15_06	Back at the New Year's sunrise...
+S15_07	that chicken race, too!
+S15_08	I was winning!
+S15_09	But you got in my way!
+S15_10	The one who put his foot down first...
+S15_11	was you!
+S15_12	Over something from way back...
+S15_13	don't get so worked up!
+S15_14	Shut up!
+S15_15	Quit your yapping!
+S15_16	What!?
+S15_17	-
+S15_18	-
+S15_20	What?
+S15_21	You were the one...
+S15_22	who was supposed to be turned to dust...
+S16_00	Since we were kids, you've tagged along behind me! Go chase some girl instead!
+S16_01	-
+S16_02	And you still haven't given back my Guns N' Roses CDV!
+S16_03	Because you up and vanished seven years ago!
+S16_04	Honestly, you...!
+S16_05	Still as good as ever at running away, I see.
+S16_06	You bastard, that's my line!
+S17_00	You almost got us killed hunting the dragon-bird! What were you thinking, Isamu?
+S17_01	You got to look cool in front of Myung, so what's the problem!?
+S17_02	Don't be so selfish!
+S17_03	If only you...
+S17_05	If only you weren't here!
+S17_06	Damn!
+S17_07	Shut up!
+S17_08	-
+S18_00	What the...?
+S18_01	Never seen your face before.
+S18_02	Whatever.
+S18_03	No time to waste. I'll finish this fast!
+S18_04	Come on, come on! What's wrong?
+S18_05	Attacks like that won't hit me!
+S18_06	Shut up!
+S18_07	I don't want to hear your weird song!
+S18_08	Stop it!
+S18_09	What I want to hear...
+S18_10	isn't your song...
+S18_11	What I want to hear is...
+S18_12	Shut up!
+S18_13	All right!
+S18_14	-
+S18_17	-
+S19_00	-
+S19_01	No choice...
+S19_02	I'll release the limiter...
+S19_03	and push it to its limits...
+S19_04	Hey...
+S19_05	Isamu!
+S19_06	How are you doing?
+S19_07	Guld...
+S19_08	Ha ha, never better!
+S19_09	And I found Myung, too!
+S19_10	I see...
+S19_11	I never told you...
+S19_12	I'm sorry.
+S19_14	Things here will be wrapped up soon.
+S19_15	I'm looking forward to a drink.
+S19_16	-
+S19_17	Sounds good!
+S19_18	To our reunion after seven years...
+S19_19	Cheers!
+S19_21	I'll go on ahead.
+S19_22	Guld!
