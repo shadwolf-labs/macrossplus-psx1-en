@@ -54,6 +54,9 @@ YS = (202, 220)                  # screen y of the two lines (picture ends at 19
 FPS = 15
 FONT = ("CabinCondensed-Bold.ttf", 17)
 LEVELS = (0, 96, 176, 255)
+# TEST ONLY (never in a release): MP_MOVIETEST=k makes the boot opening (entry 16) play story clip k with its
+# subtitles, to check a clip without playing the story up to it.
+TEST_OPENING = int(os.environ["MP_MOVIETEST"]) if os.environ.get("MP_MOVIETEST") else None
 SUBS = os.environ.get("MP_MOVIESUBS") or os.path.join(paths.ROOT, "script", "movies.json")
 
 
@@ -117,8 +120,11 @@ def wrap(text, widths):
 def subtitle_lists(widths):
     subs = json.load(open(SUBS, encoding="utf8")) if os.path.exists(SUBS) else {}
     lists = {}
+    test = TEST_OPENING
     for k, key, last in entries():
-        if k == 16 or not subs.get(key):
+        if k == 16 and test is not None:          # TEST ONLY: the opening slot plays story clip `test`
+            key = entries()[test][1]
+        elif k == 16 or not subs.get(key):
             continue
         rows = []
         for s, e, text in subs[key]:
@@ -518,6 +524,12 @@ BSS_END = 0x800D37E4             # range $80053760-$800D37E4 would wipe our tail
 
 def files(log=print):
     mv = build(log)
+    if TEST_OPENING is not None:
+        mv = bytearray(mv)
+        o = TABLE - BASE
+        mv[o + 16 * 36:o + 17 * 36] = mv[o + TEST_OPENING * 36:o + (TEST_OPENING + 1) * 36]
+        mv = bytes(mv)
+        log(f"TEST: opening plays entry {TEST_OPENING}")
     exe = bytearray(open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
     o = CLEARTAB - 0x801B6800
     assert struct.unpack_from("<II", exe, o) == (0x80053760, (BSS_END - 0x80053760) // 4)
