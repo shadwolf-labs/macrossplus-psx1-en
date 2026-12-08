@@ -29,3 +29,11 @@ Never part of the release. Reverse: just don't build them.
 - 2026-12-08 Memory card messages: plain literal English, "Yes"/"No" at the Japanese words' positions.
 - 2026-12-08 Pure grunts/shouts in voice samples get no subtitle.
 - 2026-12-08 "GULD GOA BOMAN" (game's own English, pilot spec sheet) left unchanged pending the user.
+
+## 2026-12-08 Voice subtitles: place and look
+- Mission voices: outlined white text (DejaVu 8 px), centred, y 166-188 (above weapon list / armour bars), no box
+  (over the 3D scene, no game text there). Menu callouts (S00): same text on a black box, because it lies over the
+  menu's own text. Reverse: voicesubs.py SX/SY, block(box=...).
+- Each line shows for the sample's length + 0.4 s (at least 1.25 s), or until the next line of that bank.
+- The menu callouts are background chatter (several per second at times): every one gets a subtitle; the next
+  one replaces the previous. Reverse: remove S00 lines from script/en/voices.tsv.

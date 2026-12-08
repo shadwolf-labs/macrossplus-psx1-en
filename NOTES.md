@@ -175,3 +175,12 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   RAM holes in BSS ($801F7768 8 KB = probably the memory card buffer) are NOT safe.
 - Disc: S/S00-S24 are the last files of the data track, back to back, 150 free sectors after them;
   build_disc.py repacks that tail when one grows.
+- Voice subtitles on screen (2026-12-08): drawing lists run from the top slot down to org[0], then the shared
+  closing packet $801EBE80 (never link after it: GsSortOt moves it -> endless loop). Our sprite goes right after
+  org[0]; two GsDrawOt per frame in missions (3D list, HUD list): the undo of our link only in the list being
+  drawn. Screen position = wanted - (DRAWENV offset - clip corner), DRAWENV copy at $801EBDE4.
+- S00 callouts play on the start menu and pilot select (SEQs 1/2, programs 15/16, about F2770-F3900 from boot);
+  menu files H1/T38, H0/T00 load at $80013000 (S00's header part ends $80012EF8: 264 spare bytes). Their block
+  lives in the movie player's resident area just below SETB $800AC650 (copied by MSTART before every movie;
+  zero/untouched on all menu dumps); S00 holds only a trampoline after its VAB header that checks the block's
+  start and end marks. The block forgets itself (CURBLK = 0) when its line is over.

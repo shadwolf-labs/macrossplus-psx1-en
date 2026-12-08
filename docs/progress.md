@@ -66,3 +66,6 @@ For the user to decide: "GULD GOA BOMAN" on the original English pilot spec shee
   Clean disc test_vs3 being checked from boot.
 Learned: drawing lists here run from the top slot down to org[0]; drawing offset = libgpu's DRAWENV copy at
 $801EBDE4; the program's file table and the overlay clear table must follow any file change.
+- Control-room callouts (start menu / pilot select) subtitled, black box behind them (captures/callouts_menu.png);
+  test_vs5 checked from boot: callouts on the menus, voice lines in Guld's first practice mission. Older test
+  discs vs3/vs4 deleted.
