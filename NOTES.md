@@ -57,3 +57,15 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
 - Each M0-M7.STR holds TWO different clips (video and audio channels 0 and 1): e.g. M0 ch0 = Guld's launch
   (BDI system check), M0 ch1 = the flashback fight. 16 voiced clips, ~250 Whisper lines (to check by ear).
 - The movie picture is 208x160 with a black border, so English could be drawn in the black area below it.
+
+## Who speaks where (2026-12-07, Whisper large-v2)
+- XA\V.XA (32 channels, 340 Whisper lines, work/audio/vxa) = the voices of the scenes whose text is in the
+  dialogue pictures (story scenes H0\T04-T27, launch scenes): e.g. "ガルド・ゴア・ボーマン……ゼントラーディの血を引く…"
+  = SORTIEG1. Translating those pictures subtitles them; matching every clip to its line: phase 2.
+- In-mission voice: the stage sound banks S\S07-S20 (VAB header + separate sample body in each pack;
+  tools/vabx.py -> work/audio/vab, speech.txt) hold ~120 spoken lines (taunts and radio between Isamu, Guld,
+  Lucy, Yang, Millard...; S20 repeats S07). Whisper mishears many (rate assumed 22,050 Hz - to confirm from the
+  VAB tone settings). S00-S06 = effects (Whisper's "ご視聴ありがとう…" on them is a hallucination).
+  The game shows NO text for these: Practice 1 watched for 80 s (captures/m1), only HUD graphics.
+  -> need new subtitles drawn by our own code when a voice sample is played (as Eiyuu no Kiseki's battle voices:
+  hook the sound call, look up the sample number, draw an English line in a free screen corner).

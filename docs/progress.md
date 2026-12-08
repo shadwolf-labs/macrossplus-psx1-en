@@ -11,3 +11,7 @@
 Not seen on screen yet: rows 0 ("Chief Guld."), 5 ("Roger."), 7-8 of the launch scene (between screenshots).
 Next: phase 2 - cut every text picture into lines and build the script spreadsheet; work out how the story
 dialogue sheets (24-px rows) are shown; scene jumps for review.
+
+## 2026-12-07 - In-game voices
+- V.XA = voices of the picture-text scenes (already subtitled by the game). In-mission voices = ~120 lines in the
+  stage sound banks S07-S20, no text in the game (Practice 1 checked): new subtitles needed (PLAN phase 6).

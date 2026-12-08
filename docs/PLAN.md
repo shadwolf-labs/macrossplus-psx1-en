@@ -12,13 +12,16 @@ Test discs are always new copies; the original .bin/.cue is never changed.
    two scenes at a time.
 4. **Jumps for review** (test discs only): open each story scene / movie directly.
 5. **Movie subtitles**: find the movie player, draw English under the picture (16 voiced clips in M0-M7).
-6. **Other pictures**: prologue crawl, publisher card, memory-card messages, staff credits (black box), anything
+6. **In-mission voice subtitles** (user, 2026-12-07): ~120 spoken lines in the stage sound banks (S\S07-S20)
+   have no text in the game; our code draws an English subtitle when such a sample plays.
+7. **Other pictures**: prologue crawl, publisher card, memory-card messages, staff credits (black box), anything
    else found in the picture survey. "Translation by shadwolf-labs" on the title screen.
-7. **Whole-game checks**: memory, 1x/2x CD speed, real-hardware rules, play-through of both stories.
-8. **Release**: disc checked against Redump, xdelta patch, README with title-screen screenshots, public repo
+8. **Whole-game checks**: memory, 1x/2x CD speed, real-hardware rules, play-through of both stories.
+9. **Release**: disc checked against Redump, xdelta patch, README with title-screen screenshots, public repo
    github.com/shadwolf-labs/macrossplus-psx1-en, v1.0 - when you say the game is done.
 
 ## Decisions made by the user (2026-12-07)
 1. Names: English spellings from the Macross Plus OVA.
 2. Release repository: https://github.com/shadwolf-labs/macrossplus-psx1-en (publish only when the user says so).
 3. Staff credits: English on a black box over the Japanese, as in Yamato.
+4. In-game spoken dialogue during missions gets subtitles too (user, 2026-12-07).
