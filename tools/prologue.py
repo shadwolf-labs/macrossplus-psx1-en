@@ -108,7 +108,7 @@ def build(raw=None):
     return bytes(d)
 
 
-CARD = 0x11B8   # publisher card TIM 320x160 (white text on transparent index 15); Takara logo at x 181-260, y 98-155
+CARD = 0x11B8   # publisher card TIM 320x160 (white text on transparent index 15); the Takara katakana logo was at x 181-260, y 98-155
 
 
 def text_alpha(text, size, font=FONT, squeeze=0.5):
@@ -124,15 +124,14 @@ def text_alpha(text, size, font=FONT, squeeze=0.5):
 
 def card(d):
     """Publisher card: 発売：株式会社 翔泳社 / 販売：株式会社 [Takara logo] ->
-    'Published by  SHOEISHA' / 'Distributed by  [logo]' (labels right-aligned at x 173, names from x 181)."""
+    'Published by  SHOEISHA' / 'Distributed by  TAKARA' (labels right-aligned at x 173, names from x 181)."""
     clen = struct.unpack_from("<I", d, CARD + 8)[0]
     blen = struct.unpack_from("<I", d, CARD + 8 + clen)[0]
     t = subpic.Tim(bytes(d[CARD:CARD + 8 + clen + blen]))
     pal = [lum(c) for c in struct.unpack_from("<16H", d, CARD + 20)]
     for y in range(t.h):
         for x in range(t.w):
-            if not (181 <= x <= 262 and 96 <= y <= 157):
-                t.set(x, y, 15)
+            t.set(x, y, 15)
 
     def put(im, x0, ymid):
         a = im.load()
@@ -149,6 +148,7 @@ def card(d):
     put(lab2, 173 - lab2.width, 128)
     name = text_alpha("SHOEISHA", 44)
     put(name, 181, 25)
+    put(text_alpha("TAKARA", 44), 181, 128)        # the katakana Takara logo, replaced (user review 2026-12-07)
     b = t.bytes()
     d[CARD:CARD + len(b)] = b
 

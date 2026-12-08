@@ -7,3 +7,8 @@ Your feedback on each review, newest last.
   pixel digits 0-9 for the small launch text (subpic.DIGITS). Checked in Redux on test_t4 (captures/t4g/z82.png).
 - User: the boot screens (publisher card, prologue crawl) are still Japanese and the shadwolf-labs credit is
   missing -> done next (phase 7 moved ahead of the movie subtitles).
+
+## 2026-12-07 - Boot screens (test_j04b)
+- User: "Distributed by" still shows Japanese (the katakana Takara logo) -> replaced by "TAKARA". Built into
+  test_t9 / test_j04c, not yet seen on screen (user: no rebuild needed just for that).
+- User asked whether the movies are still Japanese: yes, movie subtitles are the next phase.

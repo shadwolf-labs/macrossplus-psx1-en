@@ -23,3 +23,4 @@ Never part of the release. Reverse: just don't build them.
 - Title copyright: "(c) 1994 BIG WEST/Macross Production Committee", "(c) 2000 BIG WEST", the existing "Program ..."
   line redrawn in the same font, and "Translation by shadwolf-labs", 4 small rows in the original picture size
   (the title file cannot grow). Reverse: remove title.files() from tools/insert.py.
+- 2026-12-07 user review: the katakana Takara logo on the card is replaced by "TAKARA" (same style as SHOEISHA).
