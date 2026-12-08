@@ -113,3 +113,9 @@ Test discs: test_vs7 (full), test_end3 (TEST ONLY: jumps to the ending after the
 - Menus checked on test_vs7 (main menu, Key Setting, Sound Volume, Movie Viewer): all English; the control-room
   callout subtitles show on every menu screen (captures/opt, snd, mov).
 - Pause menu: just PAUSE (English), captures/pause/sheet.png.
+- Uncertain movie stretches re-run on short cuts with 3 models: 7 short lines added (M2_a0 "N-no way...",
+  "Don't play games with me...", M2_a1 "One more!", "Here it comes!", M3_a1 "Why...?", M5_a0 "Heh, this'll be
+  fun! Bring it on!", M5_a1 "Isamu... is that you, Isamu?" - seen on screen, captures/mvt2/sheet.png).
+  Still unclear (by ear, for review): M7_a0 ~136-140 s (two models: "お前とバカやってる…"); M1_a0 46-51 s.
+- test_vs8 = current full test disc (boot to first mission checked, captures/vs8); vs7 deleted.
+Next: user review (cutscenes first: movies, staff roll), then the decisions listed above.
