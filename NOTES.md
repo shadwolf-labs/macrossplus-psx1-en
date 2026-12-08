@@ -199,3 +199,10 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
 - Ending jump (test only): insert.py NAME --ending runs HARA2 instead of the first mission (after the first
   stage movie). Boot presses as usual; the staff roll runs ~F8300-F19000 (about 3 min): columns of role + names
   scrolling up over stills, then on black; afterwards the game goes on to a debrief. captures/credits_roll.png.
+- Staff roll engine (tools/endcredits.py): roll counter word $8012AB84 (+1 a frame, 0..$36B0); HARA2 +$8BC
+  jal -> LOADSTUB $801B7528 (in libgpu's "GPU timeout" message) -> loads file number $40F (empty overlay table
+  entry $801EA8D8, pointed at sectors after the last file by build_disc "@ADDR") to $800A98A0, then CINIT sets
+  VARS. Picture at VRAM (448,480), CLUT (448,504). Letterbox = two GsSortBoxFill at priority 0: caption is linked
+  after the last item of the list (walk to the closing packet $801EBE80).
+- Movies: entries 0-15 = story clips (moviesubs.entries()), 16 = opening M8 (song, no subtitles).
+  MP_MOVIETEST=k (test only) plays clip k in the opening's slot.

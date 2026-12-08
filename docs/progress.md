@@ -80,3 +80,26 @@ $801EBDE4; the program's file table and the overlay clear table must follow any 
   first mission, debrief T22 (jump disc). vs5 deleted.
 - Staff credits looked at: 12 sheets of packed name strips (overlay HARA2). Plan: English strip on a black box
   timed to the roll (as in Yamato 2); needs the roll's step counter and a jump to the ending. Not started.
+
+## 2026-12-08 (overnight, continued)
+Finished:
+- Staff roll (ending): 119 English caption cards in the black bar under the roll, switched by the roll's own
+  frame counter (tools/endcredits.py). Checked over the whole roll (test_end3, ending jump disc): each card
+  appears while its Japanese heading scrolls up; the last one clears; nothing left on the debrief after.
+  captures/credits_caption.png, credits_captions_sheet.png. Main staff and cast named; long lists = role only.
+- Movie subtitles: all story clips translated (script/movies.json, 150 lines, no song lyrics). Checked on screen
+  with clip M6_a1 (hangar / Ghost X-9 scene) played in the opening's slot of a test-only disc:
+  captures/moviesubs_M6a1.png - every line in order and in time.
+- Six more short voice lines confirmed by three models (Chief Guld! x2, Roger., What?, Hey!, Well then...).
+- test_vs7 = current full test disc (everything so far); checked from boot to the first mission. vs6 deleted.
+Learned:
+- The ending draws its letterbox as two box fills at the front of its list: our caption must be linked after
+  the list's last item, not after org[0], or the bars paint over it.
+- Disc space: only ~113 free sectors at the end of the data track. Data that is not a disc file can go there via
+  an unused entry of the program's file table ($40F) and the game's own loader.
+Didn't work: appending the caption block to H1/T37 (no room to move a 300-sector file).
+Next: story voices V.XA second model (running) -> compare with the dialogue pictures for any speech without
+text; re-check the uncertain movie stretches (work/audio/movies_recheck.txt); review with the user.
+For the user: game-staff name readings in the credits (tools/endcredits.py CARDS) are our readings of the
+kanji - corrections welcome; "GULD GOA BOMAN" on the pilot spec sheet still pending.
+Test discs: test_vs7 (full), test_end3 (TEST ONLY: jumps to the ending after the first movie), test_j04c (yours).
