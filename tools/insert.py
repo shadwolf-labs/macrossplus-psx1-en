@@ -3,6 +3,7 @@
   python -X utf8 tools/insert.py NAME                 -> test_NAME/Macross_NAME.cue
   python -X utf8 tools/insert.py NAME --debrief 5      -> TEST ONLY jump disc: every mission is skipped and the
       debrief scene H0/T05 follows each launch (4-15 Guld, 16-27 Isamu). Never release a jump disc.
+  python -X utf8 tools/insert.py NAME --ending           -> TEST ONLY: the ending (staff roll) after the first stage movie.
 
 English: script/en/*.tsv (FILE<TAB>TIM:ROW<TAB>English, see docs/translation_brief.md). The launch-scene copies
 (H0/T28-29, H1/T30-35) take the English of the same Japanese line in I/SORTIE*.BIN. The Japanese of each row
@@ -128,8 +129,20 @@ def debrief_jump(out, k):
     out["SLPS_027.91"], out["P/HARA1.BIN"] = bytes(exe), bytes(h1)
 
 
+def ending_jump(out):
+    """Test only. Main loop: instead of the first mission ($801B8684 jal run-mission) run the ending overlay
+    HARA2 ($40C, loaded to $8012A000 by $801B8A60) right after the first stage movie."""
+    exe = bytearray(out.get("SLPS_027.91") or open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
+    o = 0x801B867C - 0x801B6800
+    assert struct.unpack_from("<4I", exe, o) == (0x3C01801F, 0xA0223AA8, 0x0C06E2AA, 0)
+    struct.pack_into("<4I", exe, o, 0x3C058012, 0x34A5A000, 0x0C000000 | (0x801B8A60 >> 2) & 0x3FFFFFF, 0x2404040C)
+    out["SLPS_027.91"] = bytes(exe)
+
+
 if __name__ == "__main__":
     out = files()
     if "--debrief" in sys.argv:
         debrief_jump(out, int(sys.argv[sys.argv.index("--debrief") + 1]))
+    if "--ending" in sys.argv:
+        ending_jump(out)
     print(build(sys.argv[1], out, log=lambda s: None))

@@ -196,3 +196,6 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   12 sheets 256x256 4-bit (VRAM x 640..), names packed into strips (Japanese + English mixed), shown as many
   small sprites -> English cannot be redrawn in place (wider than kanji): plan = subtitle strip on a black box
   timed to the roll (as Yamato Game 2 tools/endcredits.py), names romanized.
+- Ending jump (test only): insert.py NAME --ending runs HARA2 instead of the first mission (after the first
+  stage movie). Boot presses as usual; the staff roll runs ~F8300-F19000 (about 3 min): columns of role + names
+  scrolling up over stills, then on black; afterwards the game goes on to a debrief. captures/credits_roll.png.
