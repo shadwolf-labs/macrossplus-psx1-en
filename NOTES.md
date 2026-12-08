@@ -109,3 +109,41 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   flare animation, the last item). tools/title.py: 4 rows of 12 px, Cabin Condensed 13, incl. the credit line.
 - HARA0 sprite records for the title at $9760..$A400 (copyright $98C8, PUSH START $98EC + blink line $9910).
 - build_disc.py: files in `move` are moved first; a file may then grow in place into sectors freed after it.
+
+## Whole-disc picture scan (2026-12-07, tools/timscan.py -> work/tims)
+- 2,509 TIM pictures in all files (nested packs included), contact sheets checked one by one: Japanese only in the
+  known text sheets + P/HARA5 (3 memory-card message sheets). Everything else English (menus, HUD, spec sheets,
+  textures: U.N.SPACY, YF-21, SHARON APPLE ...). H0/T00 $5B228 pilot spec sheet says "GULD GOA BOMAN" (original
+  English, left as is - user decision pending). HARA1 $54E38 result labels are cut into joined pieces (fine).
+
+## Memory card messages (P/HARA5.BIN, tools/cardmsg.py, script/en/cardmsg.tsv)
+- 3 sheets 256x240 4-bit at VRAM x 320/384/448, 10 rows of 24 px, story palette. Sprite records $41BC..$4904,
+  whole 256-wide rows; row 0:0 = Yes / No (centres x 18 and 102). Not yet seen on screen.
+
+## Audio survey 2 (2026-12-07)
+- M.XA / N.XA: 8 stereo channels each (music + Sharon Apple songs: lyrics only, no subtitles). The many sectors
+  with submode 0 are padding (not XA audio: sound-group headers invalid). tools/xasplit.py.
+- Sound banks: tones are keyed at their min note, e.g. centre 84 key 60 -> 11,025 Hz (the first export assumed
+  22,050 = double speed: Whisper misheard). tools/vabx.py now exports every sample at its real rate
+  (work/audio/vab2, index.json). S = file group 2 ($200 = S00, loaded at boot to $80010000 by INITM; $203 = S03).
+- S00 (resident) holds 18 spoken control-room callouts (S00_19-36: "ターゲットドロー、スタンバイ", "LCR冷却システム…",
+  "油圧系統圧力プラス1.85…") with no picture text anywhere -> need voice subtitles. S07-S20: mission voices.
+- tools/asr.py runs faster-whisper large-v2 / large-v3 / large-v3-turbo (optionally with the silero speech
+  detector); tools/asrmerge.py lines them up and picks a consensus. Whisper invents "ご視聴ありがとう…/チャンネル登録…"
+  on music and effects: filtered.
+- V.XA story voices vs picture text: 339 of 340 segments match a picture line; v05 9.8 s "俺がそんなヘマをするわけ
+  ないだろ" has none (to check with the other models).
+- SPU key-on is written in $801E0920 (sound library, called from $801E07B4): hook point for voice subtitles TBD.
+
+## Movies (2026-12-07, tools/moviesubs.py)
+- P/MOVIE.BIN (file $405) is loaded to $80050000 before every movie (Sony sample STR player). Table $80052580:
+  17 entries x 36 bytes {name, 24-bit, ?, last frame, x, y, 320, 240, channel}: 0 M0 ch0 (Guld launch), 1 M6/0,
+  2 M4/1, 3 M6/1, 4 M3/1, 5 M0/1, 6 M7/1, 7 M2/1, 8 M2/0, 9 M4/0, 10 M5/0, 11 M7/0, 12 M1/0, 13 M1/1, 14 M5/1,
+  15 M3/0, 16 M8 ch2 (opening, full screen, song). PlayStr $80050114, strNext $80050A84 (frame header via
+  $80050770: lw v0,8(a0) at $800507BC = frame number), MDEC strip callback $8005059C (LoadImage $801BC8D8 at
+  $80050758). Buffers: ring $800537D0 (32 sectors), VLC $800637D0 / $8008B7D0 (160 KB each, story clips use
+  ~26 KB), image strips $800B37D0 / $800BAFD0, variables to ~$800D37E0.
+- Story clips: 24-bit picture at (56,28) .. y 197 (with a MACROSS PLUS logo bottom right inside the picture);
+  y 198-239 black, full width -> subtitles there, uploaded as 24-bit lines.
+- $800D3800-$800DFFFF is zero during movies but holds data during missions: not used.
+- Emulator runs and Whisper cannot run together (headless Redux needs the GPU).
