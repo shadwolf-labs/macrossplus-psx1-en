@@ -1,6 +1,6 @@
 """Speech recognition (faster-whisper-xxl, GPU), one model at a time.
   python tools/asr.py MODEL OUTDIR [--vad] file1.wav [file2.wav ...]   MODEL: large-v2 | large-v3 | large-v3-turbo
-Writes OUTDIR/<name>.srt (Japanese). Default: no voice-activity filter, so quiet lines are not skipped (but
+ASR_DEVICE=cpu: run on the processor. Writes OUTDIR/<name>.srt (Japanese). Default: no voice-activity filter, so quiet lines are not skipped (but
 Whisper then invents YouTube sign-offs on music/noise); --vad: silero speech detector first (for "is it speech?").
 """
 import os
@@ -16,7 +16,11 @@ EXE = os.path.join(paths.WHISPER, "SpeechToText", "Purfview-Faster-Whisper-XXL",
 def run(model, outdir, wavs, vad=False):
     os.makedirs(outdir, exist_ok=True)
     cmd = [EXE, *wavs, "--model", model, "--language", "Japanese", "--vad_filter", str(vad),
-           "--compute_type", "float32", "--output_format", "srt", "--output_dir", outdir, "--beep_off"]
+           "--output_format", "srt", "--output_dir", outdir, "--beep_off"]
+    if os.environ.get("ASR_DEVICE") == "cpu":      # when the graphics card is busy: processor, 8-bit weights
+        cmd += ["--device", "cpu", "--compute_type", "int8"]
+    else:
+        cmd += ["--compute_type", "float32"]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf8", errors="replace")
     if r.returncode:
         print(r.stdout[-2000:], r.stderr[-2000:])
