@@ -81,3 +81,9 @@ Never part of the release. Reverse: just don't build them.
 - Story clips: the picture is drawn at y 12 instead of 28 (movie table entries 0-15), the MACROSS PLUS logo under
   it moved up by the same 16 lines, and the English lines at y 190/207 (were 202/220). The text now ends at line
   ~223 of 240, inside what a TV / DuckStation shows. Reverse: PICY = 28 and YS = (202, 220) in tools/moviesubs.py.
+
+## 2026-12-08 Staff roll captions moved up; debrief subtitles left where they are
+- Staff roll captions end at line 444 of 480 (were 476), in the black band under the roll picture
+  (endcredits.py YBOT2). Reverse: remove YBOT2 from the c.update in endcredits.block().
+- Debrief / menu voice subtitles: also end at 476 of 480, but moving them up makes the black box cover the game's
+  third dialogue row (tried, captures/j04d). Left as is until the user checks test_j04d in DuckStation.

@@ -323,7 +323,7 @@ def block():
     t37 = os.path.getsize(os.path.join(paths.DISCDIR, T37))
     at = (T37AT + t37 + 15) & ~15
     c = vs.consts()
-    c.update(TVX=448, TVY=480, TCX=448, TCY=504)
+    c.update(TVX=448, TVY=480, TCX=448, TCY=504, YBOT2=-(2 * vs.TH + 36))   # captions end at line 444 of 480, inside what a TV shows
     v0 = c["TVY"] - 256
     c.update(TUV0=v0 << 8, TUV1=(vs.TW - 1) | v0 << 8, TUV2=(v0 + vs.TH - 1) << 8,
              TUV3=(vs.TW - 1) | (v0 + vs.TH - 1) << 8, TCLUT=(c["TCY"] << 6) | (c["TCX"] >> 4),

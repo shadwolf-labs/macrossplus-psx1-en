@@ -140,3 +140,6 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   English all moved up 16 lines; checked in PCSX-Redux on M7_a0 and a 2-line line in the boot movie. New discs:
   test_vs10 (full), test_m7b / test_m1b (movie checks, replace test_m7a0 / test_m1a0). test_end4 still has the old
   subtitle position (only used for the staff roll).
+- Low-subtitle check (user): gameplay voice subtitles end at 188 of 240 (fine); movies fixed above; staff roll
+  captions moved up (checked in Redux, test_end5 replaces test_end4); debrief voice subtitles are as low as the
+  movies were, but moving them up covers the game's 3rd dialogue row -> user to check test_j04d in DuckStation.
