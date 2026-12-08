@@ -31,6 +31,8 @@ def is_story(f):
 def load_en():
     en = {}
     for p in sorted(glob.glob(os.path.join(paths.ROOT, "script", "en", "*.tsv"))):
+        if os.path.basename(p).startswith("prologue"):   # boot screens: tools/prologue.py
+            continue
         for ln in open(p, encoding="utf8"):
             ln = ln.rstrip("\n")
             if ln.strip() and not ln.startswith("#"):
@@ -89,7 +91,12 @@ def translate_file(f, tims):
 
 
 def files(log=print):
-    return {f: translate_file(f, tims) for f, tims in english_rows(log).items()}
+    import prologue
+    out = {f: translate_file(f, tims) for f, tims in english_rows(log).items()}
+    out["P/HARA3.BIN"] = prologue.build()          # boot: publisher card + prologue crawl
+    import title
+    out.update(title.files())                       # title screen: copyright lines + translator credit
+    return out
 
 
 def patch(raw, off, old, new):

@@ -1,0 +1,26 @@
+# Prologue crawl at boot (P/HARA3.BIN), one line per sprite record 0-23 in screen order. Records 6, 12, 22 are
+# Japanese line endings drawn on the same line as 5, 11, 21: left empty, their English is in the line before.
+0	The year 2040.
+1	On Eden, the colony world closest to Earth,
+2	three young people met once again.
+3	Isamu Dyson, a top-class ace pilot
+4	and a habitual breaker of the rules;
+5	an engineer of brainwave control systems
+6	
+7	with the blood of the warrior Zentradi,
+8	Guld Goa Bowman;
+9	and
+10	the music producer of the AI virtual idol
+11	Sharon Apple,
+12	
+13	Myung Fang Lone.
+14	Once, the three shared their dreams
+15	of the sky and of song,
+16	but an incident seven years ago parted them,
+17	and each went their own way.
+18	But now, Isamu and Guld have been chosen
+19	to fly the YF-19 and the YF-21,
+20	rival prototypes competing to become
+21	the next main variable fighter,
+22	
+23	and a new wheel of fate begins to turn...

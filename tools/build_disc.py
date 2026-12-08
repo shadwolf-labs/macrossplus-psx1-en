@@ -118,18 +118,27 @@ def build(name, files=None, move=(), log=print):
     recs = img.records()
     free = max(r[2] + (r[3] + 2047) // 2048 for r in recs.values() if r[2] < TRACK1_SECTORS)
     end = TRACK1_SECTORS
-    for path in sorted(set(files) | set(move)):
+    used = {p: (r[2], (r[3] + 2047) // 2048) for p, r in recs.items() if r[2] < TRACK1_SECTORS}
+
+    def room_after(path, n):
+        """True if `path` can take n sectors at its own position (no other file in the way, e.g. after a move)."""
+        lba = used[path][0]
+        return lba + n <= end and all(q == path or l + k <= lba or l >= lba + n for q, (l, k) in used.items())
+
+    # moved files first: a file may then grow into the sectors they leave free
+    for path in sorted(set(move)) + sorted(set(files) - set(move)):
         rec = recs[path]
         if rec[2] >= TRACK1_SECTORS:
             raise SystemExit(f"{path} is on the audio track")
         data = files[path] if path in files else img_read(img, rec)
         old_n = (rec[3] + 2047) // 2048
         n = (len(data) + 2047) // 2048
-        if n <= old_n and path not in move:
+        if path not in move and (n <= old_n or room_after(path, n)):
             img.write_file(rec[2], data)
             for k in range(n, old_n):  # sectors no longer used: keep them as zeroed data sectors
                 img.put(rec[2] + k, make_sector(rec[2] + k, b"", False))
             img.set_record(rec, rec[2], len(data))
+            used[path] = (rec[2], n)
             log(f"{path}: {len(data)} bytes in place at {rec[2]}")
         else:
             if free + n > end:
@@ -138,6 +147,7 @@ def build(name, files=None, move=(), log=print):
             img.set_record(rec, free, len(data))
             for k in range(old_n):  # blank the old copy, so nothing can still read it by a fixed position
                 img.put(rec[2] + k, make_sector(rec[2] + k, b"", k == old_n - 1))
+            used[path] = (free, n)
             log(f"{path}: {len(data)} bytes moved {rec[2]} -> {free}")
             free += n
     img.f.close()

@@ -30,3 +30,5 @@ dialogue sheets (24-px rows) are shown; scene jumps for review.
 - Review fix: launch-text digits hand-drawn (8 read as B). test_t4 replaces t3 (t3 still open in the user's emulator).
 - Boot order seen (captures/boot2): Sony / PlayStation logos, Shoeisha logo, publisher card (JP), prologue crawl
   (JP), opening song movie, title. Next: publisher card + prologue crawl + title credit.
+- Boot screens in English (publisher card, prologue crawl) and title screen copyright + "Translation by
+  shadwolf-labs": test_t8 (checked in Redux: captures/t8crawl, t8full.png, t8copy.png). t3-t7 deleted.

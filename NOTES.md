@@ -96,3 +96,16 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   with a portrait; CIRCLE advances. Box shows screen x 100-300: debrief rows max 195 px (fitcheck.py).
 - Jump discs (test only): insert.py NAME --debrief K nops the run-mission call ($801B8684) and makes HARA1 read
   constants for n and pilot. NEW GAME -> GULD PLAY -> stage movie -> debrief T(K), repeating. Checked: j04, j05.
+
+## Boot screens and title (2026-12-07)
+- Boot order: Sony / PlayStation logos, Shoeisha logo, publisher card, prologue crawl, opening song movie, title.
+- P/HARA3.BIN (overlay at $8012A000, runs the card + crawl): card = 4-bit TIM 320x160 at $11B8 (pixels 2:1 on
+  screen, so text is drawn tall and squeezed); crawl = two 4-bit sheets ($9090 -> VRAM 512,0; $108D0 -> 576,0;
+  rows 24 px) + 24 GsSPRITE records $DD8.. (u $E, v $F, w $8, tpage $C, clut $10, mx $18 = centre). Records 6, 12,
+  22 are line endings drawn after 5, 11, 21. tools/prologue.py, script/en/prologue.tsv.
+- Title: H1/T38.BIN (file $126, loaded by HARA0 to $80013000, unpacked by $80133650 using the pack's offsets).
+  Item 14 = copyright 148x48 4-bit at VRAM (960,0); item 15 PUSH START (960,48). T38 must not grow: memory from
+  $80081000 is overwritten before the pictures are copied out (only 248 bytes spare; a bigger version lost the
+  flare animation, the last item). tools/title.py: 4 rows of 12 px, Cabin Condensed 13, incl. the credit line.
+- HARA0 sprite records for the title at $9760..$A400 (copyright $98C8, PUSH START $98EC + blink line $9910).
+- build_disc.py: files in `move` are moved first; a file may then grow in place into sectors freed after it.
