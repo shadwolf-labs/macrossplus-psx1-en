@@ -1,0 +1,59 @@
+# Macross Plus - Game Edition (PS1, Japan, SLPS-02791) - technical notes
+
+To be translated the same way as the Yamato PSX games (..\Yamato PSX: CLAUDE.md, NOTES.md, docs\, Game 2, Game 3).
+Original disc (read-only, never modified): `Macross Plus - Game Edition (Japan).cue` + Track 1 (MODE2/2352 data,
+236,541 sectors) + Track 2 (CD audio). md5 Track 1 26d76787dffb32e527b6c4a56fcc972c, Track 2
+b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 Big West / Macross Committee,
+2000 Big West, program 2000 Shoeisha; sold by Takara. EBOOT.PBP in the folder = a PSP copy, not used.
+
+## First survey (2026-12-07)
+- Boot: SLPS_027.91 (PS-X EXE, load $801B7000, entry $801BA9E4). Files are opened BY NAME (CdSearchFile; list of
+  names in \P\FILE.BIN and the program), so a rebuilt disc may move files (as in Yamato).
+- Code overlays in \P (HARA0-5, NIIHORI, INITM, COMPROC, MOVIE, NLOAD, TEST); they still contain debug printf text.
+- Data files (H0, H1, I, N0-N8, S): simple packs {u32 count, u32 offsets[count], items}. Items: TIM images
+  (2,469: 2,363 4-bit, 106 8-bit), TMD models, VAB/SEQ sound (S = per-stage sound banks).
+- tools/disc.py (from Game 3, skips the file on track 2) extracted everything to work/disc.
+
+## Text = pictures (no text encoding to crack)
+- No Shift-JIS story text anywhere; the only Shift-JIS string is the memory-card save title ＭＡＣＲＯＳＳ　ＰＬＵＳ
+  (HARA5). Every Japanese sentence on screen is a pre-drawn 4-bit picture (white letters on black, CLUT).
+- Story dialogue: H0\T04-T29 + H1\T30-T35 (32 files, 256-px-wide sheets, one line per ~24-px row): ~720 lines.
+  I\SORTIEG1-4 / SORTIEI1-4 = launch scenes (Guld / Isamu), near-copies of H0\T28-29, H1\T30-35.
+  I\SG*ST, SI*ST = small tables (line number, 0x7F, offset) - probably which picture line shows when.
+- Prologue crawl (HARA0/HARA3 pictures), publisher card 発売 翔泳社 / 販売 タカラ (HARA0), memory-card messages
+  (~35 lines, HARA5), staff credits (H1\T36, Japanese + English mixed).
+- Already English: title, menus (STORY GAME, VS GAME, OPTION...), HUD, results, key config, stage/plane select,
+  BGM list, "Next ISAMU Story".
+- Boots in PCSX-Redux with --bios us (captures\boot): publisher card, then the prologue crawl.
+
+## Sound and movies
+- XA\V.XA: 32 channels, 18.9 kHz mono, 23 min = the voiced story dialogue (the dialogue pictures are its text).
+- XA\M.XA, N.XA: 8-channel stereo music. VOICES.DA = the CD-audio track 2 (~3.4 min) = the song "Voices" (no subtitles).
+- XA\M0-M8.STR: anime movies (208x160, 15 fps, 2 video + 2 audio channels each - probably two versions). M0-M7
+  ~1-2.5 min each (~14 min), M8 = opening (song + clips, 4.4 min). Whether M0-M7 have speech: to check (Whisper).
+
+## Disc rebuild (phase 1, 2026-12-07)
+- tools/build_disc.py (from Game 3): a NEW copy of Track 1 with files replaced in place; grown files go into the
+  150 unused sectors at the end of the data track (236391-236540). Track 1 keeps its size, so track 2 (CD audio,
+  VOICES.DA at sector 236691) stays put; it is copied unchanged and the .cue lists both tracks.
+- `build_disc.py same --all` (every data file rewritten) gives md5s equal to the original on both tracks.
+
+## Game flow (Redux, captures/nav1, nav2)
+- Boot: publisher card, prologue crawl, opening movie (M8), title "PUSH START button". START x4 = title menu;
+  CIRCLE = STORY GAME -> NEW GAME -> GULD PLAY (plane/pilot screen) -> CIRCLE: M0 movie (Guld's launch), NOW
+  LOADING, then the hangar scene: 3D, voiced, with the game's own subtitles cut from I\SORTIEG1.
+  keys.lua: YM_T0=30 YM_GAP=4 YM_KEYS="START,START,START,START,CIRCLE,WAIT,CIRCLE,WAIT,CIRCLE,WAIT,CIRCLE".
+
+## Launch-scene subtitles (I\SORTIE*.BIN, copies H0\T28-29, H1\T30-35)
+- One 4-bit TIM, 256 wide, rows of 14 px (row r = y 14r..14r+13), one subtitle line per row; the game shows one
+  row, or two consecutive rows together. Palette: 0 white letters, 1 outline (0x8421), 2 transparent.
+- I\SG1ST etc. = 12 tables; table 0 looks like a timeline (row, 127, start) - not needed while rows stay in place.
+- SORTIEG1 and H0\T28 are both in the file table (P\FILE.BIN) and differ only in palette position and a few
+  pixels: both are translated. tools/sortie.py + script/en/sortie.json; tools/subpic.py draws English
+  (DejaVu Sans Bold 10, 1-bit + 1-px outline, centred in the row).
+- Checked on screen (test_s2, captures/s2b): rows 1-4, 6, 9-15 in English, timing and grouping unchanged.
+
+## Movies have speech (Whisper large-v2, work/audio/M*_a*.srt)
+- Each M0-M7.STR holds TWO different clips (video and audio channels 0 and 1): e.g. M0 ch0 = Guld's launch
+  (BDI system check), M0 ch1 = the flashback fight. 16 voiced clips, ~250 Whisper lines (to check by ear).
+- The movie picture is 208x160 with a black border, so English could be drawn in the black area below it.

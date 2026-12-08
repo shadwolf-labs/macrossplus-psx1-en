@@ -1,0 +1,13 @@
+# Progress
+
+## 2026-12-07 - Start: survey and phase 1
+- Read the Yamato PSX projects' docs and copied the tools we need (disc, redux, paths, build_disc, cdsector, fonts).
+- Survey (NOTES.md): every Japanese sentence is a picture; ~720 story lines, 8 launch scenes, prologue,
+  publisher card, memory-card messages, credits. Menus/HUD already English. Movies M0-M7 = 16 voiced clips.
+- Phase 1 done: rebuilt disc identical to the original (md5, both tracks); first English picture: Guld's launch
+  subtitles (test_s2), checked on screen in Redux (captures/s2b).
+- User decisions: OVA spellings, repo macrossplus-psx1-en, credits on a black box (docs/PLAN.md).
+
+Not seen on screen yet: rows 0 ("Chief Guld."), 5 ("Roger."), 7-8 of the launch scene (between screenshots).
+Next: phase 2 - cut every text picture into lines and build the script spreadsheet; work out how the story
+dialogue sheets (24-px rows) are shown; scene jumps for review.
