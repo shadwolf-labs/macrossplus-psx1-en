@@ -5,7 +5,7 @@ Sheets:
 - Debriefs: the post-mission scenes (H0/T04-T27): file, picture:row, Japanese, English.
 - Launch: the hangar launch scenes (I/SORTIE*; their copies in H0/T28-29, H1/T30-35 use the same English).
 - Movies: speech in the 16 anime clips (M0-M7, two clips each), Whisper draft (to check by ear), English.
-- Mission voices: spoken lines in the stage sound banks (S/S07-S20), Whisper draft, English.
+- Voices: spoken sound-bank samples (S00 callouts, S07-S19 mission voices; S20 = S07), Japanese, English.
 """
 import glob
 import json
