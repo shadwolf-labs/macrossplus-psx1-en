@@ -65,3 +65,14 @@ Never part of the release. Reverse: just don't build them.
   tools/bowman.py: W = the sheet's own M upside down (the font has no W); the screen edge cuts the name at x 83,
   so five letters lose one of their two identical stroke columns to fit. Seen on screen: captures/bowman_onscreen.png.
   Reverse: remove the bowman lines from tools/insert.py files().
+
+## 2026-12-08 Staff roll: every name (user request "all staff role names translated")
+- Every role on the roll now has all its names (tools/endcredits.py CARDS). Long lists are split into 2-line
+  cards ("Role: names...") shown one after another; each card stays up at least 0.5 s + 0.7 frame per letter,
+  so in the busiest stretch (Key Animation -> CG, roll ~4500-6600) the captions run up to ~11 s behind the
+  Japanese and catch up in the English-only music credits. Faster = more in sync but harder to read:
+  BASE / PERCHAR in endcredits.py.
+- Spellings: ANN's Macross Plus (OAV) staff list for the OVA names (Compendium spellings kept where already used:
+  Katsufumi Haryu, Koji Morimoto, Shuichi Kakesu); game staff and names not on ANN = our readings (see
+  progress.md for the uncertain ones). Corrections: "Graphic Data" -> Graphic Chief, Atsuhiro -> Toshihiro
+  Hirosawa; CG has a name (Yoshito Kuwa); backgrounds split by studio at their own headings.

@@ -40,6 +40,9 @@ COUNTER = 0x8012AB84
 LEAD, END = 555, 14000
 
 # (roll position of the Japanese heading, English). "" = no card (English on screen, or a gap).
+# (roll position of the heading, English). "Role: name, name, ..." too long for one 2-line caption is split into
+# several cards spread over the stretch until the next heading (cards(); each shown at least MINCARD frames).
+# Names: the OVA's English credits (Macross Compendium) / ANN where listed, else our reading of the kanji.
 CARDS = [
     (1260, "GAME STAFF\nDevelopment: R Co., Ltd. - Hiroyuki Otsuki"),
     (1382, "Director: Toshio Inomata"),
@@ -48,24 +51,25 @@ CARDS = [
     (1562, "Program: Takahiro Hara"),
     (1622, "3D Program: Juichi Niibori"),
     (1682, "Support Program: Juichi Niibori"),
-    (1737, "Graphic Data: Atsuhiro Hirosawa"),
-    (1802, "3D Modeling: Atsuhiro Hirosawa, Takeshi Takenaka"),
-    (1882, "3D Motion: Atsuhiro Hirosawa, Takeshi Takenaka"),
+    (1737, "Graphic Chief: Toshihiro Hirosawa"),
+    (1802, "3D Modeling: Toshihiro Hirosawa, Takeshi Takenaka"),
+    (1882, "3D Motion: Toshihiro Hirosawa, Takeshi Takenaka"),
     (1962, "CHARACTER GRAPHICS\nProduction: Astro Vision - Tetsuhisa Yamada"),
     (2042, "Key Animation: Kazuo Takigawa, Yasuhiro Hayashi"),
-    (2122, "In-between Animation: Studio Gash"),
-    (2285, "Production Management: Ryuji Kumano"),
-    (2322, "CG"),
+    (2122, "In-between Animation: Studio Gash - Hiroyuki Saito, Tatsuro Arai, Akifumi Takahashi, "
+           "Shintaro Tsubota, Teppei Takeya, Yoshinao Suzuki"),
+    (2285, "Animation Management: Ryuji Kumano"),
+    (2322, "CG: Yoshito Kuwa"),
     (2382, "Sound Design: Koji Yoshimura"),
     (2450, "Game Mechanical Design: Shoji Kawamori"),
     (2532, "Motion Supervisor: Ichiro Itano"),
     (2700, ""),
     (2905, "MOVIE STAFF\nOriginal Animation Staff"),
-    (3005, "Planning"),
-    (3142, "Producers"),
+    (3005, "Planning: Yoshimasa Ohnishi, Takashi Mogi, Tatsuo Miyata, Isamu Asami"),
+    (3142, "Producers: Kaya Ohnishi, Minoru Takanashi, Yoshio Tsuda, Sonohiro Mizuhara, Hirotake Kanda"),
     (3282, "Original Story: Studio Nue / Shoji Kawamori"),
     (3342, "Script: Keiko Nobumoto"),
-    (3402, "Storyboards: Shoji Kawamori, Shinichiro Watanabe,\nShinji Higuchi"),
+    (3402, "Storyboards: Shoji Kawamori, Shinichiro Watanabe, Shinji Higuchi"),
     (3502, "Chief Director: Shoji Kawamori"),
     (3562, "Director: Shinichiro Watanabe"),
     (3622, "Original Character Design: MASAYUKI"),
@@ -76,54 +80,70 @@ CARDS = [
     (3922, "Sound Director: Masafumi Mima"),
     (3982, "Director of Photography: Akihiko Takahashi"),
     (4042, "Editing: Shuichi Kakesu"),
-    (4102, "Setting / Mechanical Setting:\nKazutaka Miyatake, Shoji Kawamori"),
+    (4102, "Setting / Mechanical Setting: Kazutaka Miyatake, Shoji Kawamori"),
     (4182, "Setting: Kiyomi Tanaka, Yoshinori Sayama"),
-    (4262, "Animation Directors: 1 MASAYUKI, 2 Atsushi Aono,\n"
-           "3 Yuji Moriyama, 4 and Movie Yasuhiro Seo"),
+    (4262, "Animation Directors: Vol.1 MASAYUKI, Vol.2 Atsushi Aono, Vol.3 (and Unit Director) Yuji Moriyama, "
+           "Vol.4 and Movie Yasuhiro Seo"),
     (4422, "Mechanical Animation Director: Masami Goto"),
-    (4482, "Key Animation"),
+    (4482, "Key Animation: Yutaka Kamogawa, Yasushi Muraki, Tomohiro Kawahara, Koichi Arai, Toshihiro Kawamoto, "
+           "Masami Goto, Kenji Mizuhata, Masahito Yamashita, Takao Yoshino, Mamoru Kurosawa, Takahiro Kimura, "
+           "Eiji Yamanaka, Fumiko Yoshida, Asako Nishida, Masatsugu Arakawa, Hideaki Anno, Yoshimitsu Ohashi, "
+           "Hiroshi Osaka, Yoshihiro Kitano, Masahiro Sekino, Hiroshi Kojina, Satoru Nakamura, Soichiro Matsuda, "
+           "Hiromi Muranaka, Takeshi Honda, Kazutaka Hara, Morifumi Naka, Masahiko Itojima, Yasuhiro Irie, "
+           "Tatsuya Takahashi, Noriaki Tetsura, Tatsuya Tomaru, Kenichiro Katsura, Yoji Niizuma, Satoshi Ishino, "
+           "Akira Inoue, Koichi Usami, Yoko Kikuchi, Joji Oshima, Yasuhiro Seo, Ichiro Itano"),
     (4802, "Concert Scene Animation: Koji Morimoto"),
-    (4862, "Assistant Animation Directors"),
+    (4862, "Assistant Animation Directors: Katsutoshi Ogura, Takahiro Kishida, Kazuya Tsurumaki, Hiroshi Osaka"),
     (4942, "Animation Assistance: STUDIO D.A.S.T"),
-    (5002, "In-between Check"),
+    (5002, "In-between Check: Hitoshi Kagiyama, Yasuhiro Sekine, Junko Masubuchi, Masato Ujibe"),
     (5082, "In-between Animation: DR Movie"),
-    (5142, "Color Key"),
-    (5202, "Ink and Paint Check"),
+    (5142, "Color Key: Kayoko Nishi, Takako Morooka"),
+    (5202, "Ink and Paint Check: Takako Morooka, Yukie Naka, Yoshie Murakami, Yasuhiko Mikajiri, Daka Ayakoji"),
     (5302, "Ink and Paint: DR Movie"),
-    (5362, "Ink and Paint Assistance"),
-    (5442, "Backgrounds"),
+    (5362, "Ink and Paint Assistance: Tokyo Carol, Light Foot"),
+    (5442, "Backgrounds: Studio Fuga - Shuichi Hirowata, Akihito Fujimori, Terumi Ueno, Ikuko Ooka, Emi Kitahara, "
+           "Kumiko Oshima, Kiyomi Enomoto, Shunsuke Suzuki, Katsufumi Haryu"),
+    (5603, "Backgrounds: Studio Biho - Masaru Ota, Tatsuya Kushida, Yusuke Takeda, Jun Okabe, Tatsuro Iseri, "
+           "Yasutaka Kondo, Masaru Sato, Hiroshi Kato, Shunichiro Yoshihara, Koji Iwamoto"),
+    (5745, "Background Assistance: Kazuhiro Arai (Animaruya), Chikako Shibata (Kanon), Makoto Shiraishi, Kumi Nagumo, "
+           "Yoshinori Ogawa (Telecom), Aiichiro Hirose, Kazuhiro Kinoshita, Shinji Kimura"),
     (5880, "Photography: STUDIO BOSTON"),
-    (5942, "Chief Cameraman"),
-    (6002, "Camera Operators"),
-    (6122, "Photography Assistance"),
-    (6202, "Special Effects"),
-    (6282, "Assistant Director"),
+    (5942, "Chief Cameraman: Toyomitsu Nakajo"),
+    (6002, "Camera Operators: Shinichi Sasano, Seiji Uchida, Yutaka Kurosawa, Masami Yoshida, Kenji Chikaoka, "
+           "Nozomi Sakai, Hatsue Takahashi, Mikio Nakade"),
+    (6122, "Photography Assistance: Atsuo Tsukioka (Azuhata Production), Hideki Imaizumi (Studio Cavern)"),
+    (6202, "Special Effects: Toyohiko Sakakibara, Fumishi Saito, Setsuko Tamai, Kunji Tanifuji"),
+    (6282, "Assistant Directors: Minoru Ohara, Osamu Mikasa"),
     (6362, "Computer Graphics: LINKS Corporation"),
-    (6422, "CG Producers"),
-    (6502, "CG Supervisor"),
+    (6422, "CG Producers: Katsuyuki Sugimura, Hideki Nakano"),
+    (6502, "CG Supervisor: Takahiko Akiyama"),
     (6562, "CG Director: Mitsunori Kataama"),
-    (6622, "CG Designers"),
-    (6702, "CG Technical Staff"),
-    (6802, "CG Production Manager"),
-    (6862, "Main Title / Sharon Symbol:\nArt Direction, Graphic Design"),
+    (6622, "CG Designers: Shigeko Togame, Kaori Saito"),
+    (6702, "CG Technical Staff: Ken Otani, Teruyuki Nagoshi, Chikara Nomoto"),
+    (6802, "CG Production Manager: Keiichi Abe"),
+    (6862, "Main Title / Sharon Symbol: Art Direction Katsuhisa Nagaishi, Graphic Design Takaaki Uesugi"),
     (6942, "Digital Graphic Design: Yoshinori Sayama"),
     (7045, ""),
     (8005, "Music Production: Victor Entertainment, Inc."),
     (8062, "Music Production Assistance: Borderline Inc."),
     (8130, ""),
-    (8182, "Sound Effects: Sound Box"),
-    (8262, "Mixing: Techno Sound"),
-    (8322, "Sound Assistant: Techno Sound"),
-    (8382, "Recordists: Aoi Studio"),
-    (8462, "Sound Production Manager"),
-    (8522, "Film Processing: IMAGICA\nCoordinator, Front, Timing, Optical"),
-    (8682, "Research Cooperation"),
+    (8182, "Sound Effects: Kenji Shibasaki, Shizuo Kurahashi (Sound Box)"),
+    (8262, "Mixing: Fujio Yamada (Techno Sound)"),
+    (8322, "Sound Assistant: Takeshi Takadera (Techno Sound)"),
+    (8382, "Recordists: Akira Nakano, Kenji Sakagami (Aoi Studio)"),
+    (8462, "Sound Production Manager: Tadayuki Nukazuka"),
+    (8522, "Film Processing: IMAGICA - Coordinator Akira Sakaguchi, Front Shigeru Takemura, "
+           "Timing Hiroaki Hirabayashi, Optical Sachio Shibata"),
+    (8682, "Research Cooperation: Kenichi Iyadomi, Yutaka Maseba, Haruyo Kanesaku, Nobuhiro Hayashi, Taro Yoshida, "
+           "Emma Sachiko Kashiwaya (Sachi Co.), Douglas Crockford (Electric Communities), NEC, "
+           "JASDF Public Affairs Office, Air Combat U.S.A., Crystal Soaring"),
     (8922, "Editing Research Cooperation: AVID JAPAN"),
-    (8982, "Setting Cooperation"),
+    (8982, "Setting Cooperation: Masahiro Chiba"),
     (9042, "Vol.3 Production Cooperation: Studio Fantasia"),
     (9102, "Production: Triangle Staff"),
     (9162, "Production Manager: Hiroshi Hasegawa"),
-    (9222, "Production Assistants"),
+    (9222, "Production Assistants: Takeshi Baba, Kiyoshi Yamamoto, Airi Shingyo, Yoshihiro Doi, "
+           "Shigenori Masuhara, Kazumi Sekimoto"),
     (9322, "Producer: Minoru Takanashi"),
     (9382, "Assistant Producer: Shinji Nakashima"),
     (9442, "Produced by: Bandai Visual, Big West,\nMainichi Broadcasting, Shogakukan"),
@@ -131,17 +151,17 @@ CARDS = [
     (9700, ""),
     (9942, "GAME EDITION STAFF"),
     (10002, "Director: Shoji Kawamori"),
-    (10062, "Opening Movie Production: Satelight"),
+    (10062, "Opening Movie Production: Satelight - Michiaki Sato, Yasuaki Takeuchi"),
     (10142, "Opening Theme"),
     (10262, "Ending Theme"),
     (10392, "Editing Studios: Eizo Tsushin, Videotec, Satelight"),
-    (10492, "Sound Production: Omnibus Promotion"),
+    (10492, "Sound Production: Omnibus Promotion - Tadayuki Nukazuka"),
     (10552, "Recording Director: Toshiki Kameyama"),
     (10612, "Sound Effects: Sound Box - Shizuo Kurahashi"),
     (10672, "Mixing: Toru Kumakura"),
     (10732, "Engineer: Emi Otsubo"),
     (10792, "Studio: OP Requiem"),
-    (10852, "Data Conversion"),
+    (10852, "Data Conversion: Masayuki Itokazu, Takahisa Ishikawa"),
     (10982, "CAST"),
     (11022, "Isamu Dyson: Takumi Yamazaki"),
     (11082, "Guld Goa Bowman: Unsho Ishizuka"),
@@ -150,18 +170,75 @@ CARDS = [
     (11262, "Lucy: Megumi Hayashibara"),
     (11322, "Yang Neumann: Tomohiro Nishimura"),
     (11382, "Millard: Kenji Utsumi"),
-    (11442, "Others"),
+    (11442, "Others: Hiroki Takahashi, Masashi Kimura, Masahiro Ogata, Toshihiro Arisawa, Takashi Yoshida"),
     (11620, "Music: Yoko Kanno (Macross Plus soundtracks)"),
-    (11820, "PROMOTION\nSales Promotion, Publicity, Package Design"),
+    (11820, "Sales Promotion: Masaya Takahashi, Yutaka Okada, Takeshi Abe"),
+    (11900, "Publicity: Itaru Shiraishi"),
+    (11950, "Package Design: Hideaki Maedomo"),
     (11990, "Package CG: Hidetaka Tenjin"),
-    (12170, "Special Thanks: Big West, Victor Entertainment,\nBandai Visual, Studio Half Eye"),
-    (12410, "Producer"),
-    (12510, "Executive Producer"),
+    (12170, "Special Thanks: Kaya Ohnishi, Shinichi Hirai, Yasushi Yatagai (Big West), Shiro Sasaki "
+            "(Victor Entertainment), Minoru Takanashi (Bandai Visual), Kei Takashima (Studio Half Eye), "
+            "Yuichiro Shimada, Masato Shimizu"),
+    (12410, "Producer: Kohei Ozaki"),
+    (12510, "Executive Producer: Koji Hayami"),
     (12610, "Chief Supervisor: Shoji Kawamori"),
     (12710, "Produced by: Shoeisha Co., Ltd., Big West"),
     (12830, "(C) 1994 Big West / Macross Production Committee\n(C) 2000 Big West"),
     (13100, ""),
 ]
+BASE, PERCHAR = 30, 0.7  # a card stays up at least BASE + PERCHAR * its length in frames
+
+def split(text):
+    """One heading's text -> captions of at most 2 lines ("Role: a, b, ..." repeated per card)."""
+    fits = lambda t: all(len(vs.smallfont.wrap(p, vs.WRAP)) == 1 for p in t.split("\n")) if "\n" in t \
+        else len(vs.smallfont.wrap(t, vs.WRAP)) <= 2
+    if fits(text):
+        return [text]
+    role, rest = text.split(": ", 1)
+    parts, out, cur = [p for g in rest.split("; ") for p in [g]], [], []
+    names = []
+    for g in rest.split("; "):                       # "Studio - a, b; Studio2 - c" -> keep the studio with its names
+        head, _, lst = g.rpartition(" - ")
+        items = lst.split(", ")
+        names += [(head + " - " if head and i == 0 else "") + n for i, n in enumerate(items)]
+    for n in names:
+        t = role + ": " + ", ".join(cur + [n])
+        if cur and not fits(t):
+            out.append(role + ": " + ", ".join(cur))
+            cur = []
+        cur.append(n)
+    out.append(role + ": " + ", ".join(cur))
+    assert all(fits(t) for t in out), out
+    return out
+
+
+def cards():
+    """[(roll, text)]: long headings split; the pieces share the stretch to the next heading. Each card stays up
+    at least BASE + PERCHAR * length frames, so the captions may fall a little behind the roll in dense
+    stretches and catch up in the slower ones; a card never starts before its own heading."""
+    want = []
+    for i, (roll, text) in enumerate(CARDS):
+        nxt = CARDS[i + 1][0] if i + 1 < len(CARDS) else END
+        pieces = split(text)
+        for k, t in enumerate(pieces):
+            want.append((roll + k * (nxt - roll) // len(pieces), t, int(BASE + PERCHAR * len(t))))
+    out = []
+    for r, t, m in want:
+        if out:
+            r = max(r, out[-1][0] + out[-1][2])
+        out.append((r, t, m))
+    return [(r, t) for r, t, _ in out]
+
+
+def lag():
+    """(largest delay in frames of a card behind the moment it was meant for, that card)."""
+    want = []
+    for i, (roll, text) in enumerate(CARDS):
+        nxt = CARDS[i + 1][0] if i + 1 < len(CARDS) else END
+        pieces = split(text)
+        want += [roll + k * (nxt - roll) // len(pieces) for k in range(len(pieces))]
+    return max((r - w, t[:40]) for w, (r, t) in zip(want, cards()))
+
 
 WALK = r"""
     lw t4, 0(t3)            # entry org[0]: walk to the item before the closing packet
@@ -233,8 +310,11 @@ def card_bytes(text):
     """{box} + encoded text (voicesubs format); "" = an empty card (no box)."""
     if not text:
         return bytes([0, 0, 0, 0, 11, 1, 0])
-    for ln in text.split("\n"):
-        assert len(vs.smallfont.wrap(ln, vs.WRAP)) == 1, ln
+    if "\n" in text:
+        for ln in text.split("\n"):
+            assert len(vs.smallfont.wrap(ln, vs.WRAP)) == 1, ln
+    else:
+        assert len(vs.smallfont.wrap(text, vs.WRAP)) <= 2, text
     return vs.boxed(text.replace("\n", "\n"))
 
 
@@ -270,11 +350,12 @@ def block():
     c.update(BLKHI=at >> 16, BLKLO=at & 0xFFFF)
     code, sym = assemble(vs.subst(src, c), 0x80000000)      # offsets (the code works at any address)
     sym = {k: v - 0x80000000 + at for k, v in sym.items()}
-    starts = [max(0, roll - LEAD) for roll, _ in CARDS]
+    cl = cards()
+    starts = [max(0, roll - LEAD) for roll, _ in cl]
     assert starts == sorted(starts)
     tab, texts = bytearray(), bytearray()
-    base = len(code) + 4 * (len(CARDS) + 2)
-    rows = [(0, "")] + list(zip(starts, (t for _, t in CARDS)))
+    base = len(code) + 4 * (len(cl) + 2)
+    rows = [(0, "")] + list(zip(starts, (t for _, t in cl)))
     for s, text in rows:
         b = card_bytes(text)
         tab += struct.pack("<HH", s, base + len(texts) + 4)

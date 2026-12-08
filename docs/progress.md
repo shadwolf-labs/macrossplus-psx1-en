@@ -119,3 +119,20 @@ Test discs: test_vs7 (full), test_end3 (TEST ONLY: jumps to the ending after the
   Still unclear (by ear, for review): M7_a0 ~136-140 s (two models: "お前とバカやってる…"); M1_a0 46-51 s.
 - test_vs8 = current full test disc (boot to first mission checked, captures/vs8); vs7 deleted.
 Next: user review (cutscenes first: movies, staff roll), then the decisions listed above.
+
+## 2026-12-08 (user requests)
+- BOMAN -> BOWMAN: the only place is the pilot sheet on the Story mode GULD PLAY screen; fixed and seen on
+  screen (captures/bowman_onscreen.png). The font has no W, so W = the sheet's M upside down.
+- Staff roll: all names under every role (was role only for long lists). Whole roll recorded and checked
+  (captures/end10/cap00-04.png): every card readable, 2-line cards fit, last card clears. In the busiest part the
+  captions run up to ~11 s behind the roll (too many names to read at the roll's speed), then catch up.
+- Name readings to confirm (not in ANN's list, our reading of the kanji): Sonohiro Mizuhara (水原園博),
+  Daka Ayakoji (綾公路妲華), Fumishi Saito (斉藤文史), Kunji Tanifuji (谷藤薫児), Sachio Shibata (柴田祐男),
+  Airi Shingyo (真行愛理), Tadayuki Nukazuka (糠塚忠幸), Hideaki Maedomo (前塘英明), Yasushi Yatagai (谷田貝安志),
+  Itaru Shiraishi (白石格), Tatsuya Takahashi (高橋達也), Akifumi Takahashi (高橋暁史), Yoshito Kuwa (桑良人), and all
+  game staff names. Vol.1 animation director kept as MASAYUKI (to check against the roll).
+- Unclear movie moments, test-only discs: test_m7a0 (clip M7_a0) and test_m1a0 (clip M1_a0) play the clip in
+  place of the opening, ~1:35 after power-on (don't press anything). Moments: M7_a0 2:16-2:20 into the clip
+  (~3:51-3:55 after power-on, right after the "Guld!" subtitle); M1_a0 0:46-0:51 (~2:21-2:26 after power-on).
+- Test discs: test_vs9 (full, current), test_end4 (TEST ONLY: ending after the first movie), test_m7a0 and
+  test_m1a0 (TEST ONLY), test_j04c (yours). vs8 and end3 deleted.
