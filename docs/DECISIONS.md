@@ -24,3 +24,8 @@ Never part of the release. Reverse: just don't build them.
   line redrawn in the same font, and "Translation by shadwolf-labs", 4 small rows in the original picture size
   (the title file cannot grow). Reverse: remove title.files() from tools/insert.py.
 - 2026-12-07 user review: the katakana Takara logo on the card is replaced by "TAKARA" (same style as SHOEISHA).
+- 2026-12-08 Movie subtitles go in the black strip below the picture (y 198-239), white text, 2 lines max,
+  never over the anime. Reverse: tools/moviesubs.py (YS, X0) or drop moviesubs from tools/insert.py.
+- 2026-12-08 Memory card messages: plain literal English, "Yes"/"No" at the Japanese words' positions.
+- 2026-12-08 Pure grunts/shouts in voice samples get no subtitle.
+- 2026-12-08 "GULD GOA BOMAN" (game's own English, pilot spec sheet) left unchanged pending the user.

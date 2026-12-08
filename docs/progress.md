@@ -32,3 +32,20 @@ dialogue sheets (24-px rows) are shown; scene jumps for review.
   (JP), opening song movie, title. Next: publisher card + prologue crawl + title credit.
 - Boot screens in English (publisher card, prologue crawl) and title screen copyright + "Translation by
   shadwolf-labs": test_t8 (checked in Redux: captures/t8crawl, t8full.png, t8copy.png). t3-t7 deleted.
+
+## 2026-12-07/08 overnight (user away: "proceed as far as you can, be thorough")
+Finished:
+- Publisher card "Distributed by TAKARA" (user review) - seen on screen (captures/movboot s02100).
+- Whole-disc picture scan (2,509 pictures): only the 3 memory-card sheets were still Japanese -> translated
+  (tools/cardmsg.py, script/en/cardmsg.tsv); not yet seen on screen.
+- Audio re-survey: music XA = songs only; XA padding is not audio; sound banks re-exported at the right speed
+  (11,025 Hz, the first pass was double speed); 19 control-room callouts in S00 found (no text anywhere) and
+  translated (script/en/voices.tsv); 204 unique mission voice lines (S07-S19; S20 = S07) being translated.
+- Story voices (V.XA): 339/340 segments have a picture line; v05 9.8 s to check.
+- Movie subtitle engine (tools/moviesubs.py): English in the black strip under the picture. First test froze
+  (start-up code placed on the player's own variables) - fixed, retesting (test_mv2, dummy text).
+Learned:
+- Emulator runs need the GPU: they stall while Whisper runs (and another project's PCSX2/Whisper also uses it).
+Next: confirm mv2 on screen; 3-model transcripts of movies; translate movies; voice-subtitle engine (hook the
+sound key-on + draw a sprite each frame) for S00 callouts and mission voices; memory-card screen check.
+For the user to decide: "GULD GOA BOMAN" on the original English pilot spec sheet - fix to BOWMAN or keep?

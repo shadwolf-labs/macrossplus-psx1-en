@@ -8,7 +8,7 @@ screen, so the English is rendered by our code into 24-bit pixel lines (300 x 16
 LoadImage into that strip of each frame buffer.
 
 Hooks (static patches in MOVIE.BIN):
-  $80050148 jal CdSearchFile -> jal MSTART (in the file tail, $80053760): copies the resident code + font and this
+  $80050148 jal CdSearchFile -> jal MSTART (in the file tail, at the ring buffer $800537D0): copies the resident code + font and this
             movie's subtitle list to RES, then continues to CdSearchFile. Runs before the CD stream starts, so the
             tail (which lies in the stream ring buffer, $800537D0..) is still intact.
   $800507B8 lw v1,12(s1) -> jal FRAMEHOOK (strNext: v0 = frame number of the next frame, from the sector header,
@@ -36,6 +36,7 @@ FILE = "P/MOVIE.BIN"
 BASE = 0x80050000
 TABLE = 0x80052580
 DECENV = 0x80053790
+RING = 0x800537D0                # stream ring buffer (32 sectors); $80053760-$800537CF = the player's variables
 CDSEARCH, LOADIMAGE = 0x801D21E0, 0x801BC8D8
 HOOKS = {0x80050148: (0x0C074878, "MSTART"), 0x800507B8: (0x8E23000C, "FRAMEHOOK"),
          0x80050758: (0x0C06F236, "SLICEHOOK")}
@@ -472,7 +473,8 @@ def build(log=print):
     clips += bytes(4)
     end = list_at + biggest
     assert end <= SETB, f"resident area too small: {end - RES} bytes"
-    tail_at = BASE + len(raw)
+    tail_at = RING                      # the player's variables lie between the file end and the ring buffer
+    raw += bytes(RING - BASE - len(raw))
     tc = dict(c, RESIMG=0, RESLEN=len(img), CLIPS=0, LIST=list_at, LISTN=sym["LISTN"])
     tcode, _ = assemble(ASM_TAIL, tail_at, tc)
     tc.update(RESIMG=tail_at + len(tcode), CLIPS=tail_at + len(tcode) + len(img))
@@ -485,7 +487,7 @@ def build(log=print):
         struct.pack_into("<I", raw, o, 0x0C000000 | (target >> 2) & 0x3FFFFFF)
     out = bytes(raw) + tail
     log(f"movie subtitles: {len(lists)} movies, {sum(len(r) for r in lists.values())} lines; MOVIE.BIN "
-        f"{len(raw)} -> {len(out)} bytes; resident {end - RES} of {SETB - RES} bytes")
+        f"14176 -> {len(out)} bytes; resident {end - RES} of {SETB - RES} bytes")
     assert tail_at + len(tail) < 0x800637D0
     return out
 

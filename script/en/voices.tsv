@@ -1,0 +1,22 @@
+# Spoken sound-bank samples (S/S*.BIN, work/audio/vab2/<SAMPLE>.wav) that need a subtitle.
+# SAMPLE<TAB>English (the checked Japanese is in work/audio/voices_ja.tsv, not in git)
+# S00 = resident bank (loaded at boot): control-room callouts during the launch sequence (General Galaxy / Shinsei staff).
+S00_18	Satellite area: all green.
+S00_19	Target drones, stand by.
+S00_20	Data collection system set.
+S00_21	Opening the data link network.
+S00_22	Standby status good.
+S00_23	No anomalies in the electromagnetic field over Eden.
+S00_24	Operation program Alpha 225.
+S00_25	LCR cooling system at minus 196 degrees.
+S00_26	Crystal entering activation state.
+S00_27	Guide pulse 1.78, 1.85, 1.93... activation threshold passed. Normal waveform confirmed.
+S00_28	Holographic ACS system: network good.
+S00_29	Hydraulics, pressure plus 1.85. Mechanics, hurry up with the final check.
+S00_30	High-pressure control gas at 65% injection. Open the auxiliary tank valve.
+S00_31	Brainwave control unit operating normally. Requesting data transfer.
+S00_32	Data link connected. Shifting ABL to 7, 1, 8.
+S00_33	Motion control on pulse link. Sensory and visual filters active.
+S00_34	General Galaxy staff, begin the final checklist.
+S00_35	Thermonuclear turbine engines, checklist GL1 to GQ7: all green.
+S00_36	Fighter, GERWALK, Battroid: transformation system normal.

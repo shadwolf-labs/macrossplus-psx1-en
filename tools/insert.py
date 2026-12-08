@@ -31,7 +31,7 @@ def is_story(f):
 def load_en():
     en = {}
     for p in sorted(glob.glob(os.path.join(paths.ROOT, "script", "en", "*.tsv"))):
-        if os.path.basename(p).startswith(("prologue", "cardmsg")):   # tools/prologue.py, tools/cardmsg.py
+        if os.path.basename(p).startswith(("prologue", "cardmsg", "voices", "movies")):   # own tools
             continue
         for ln in open(p, encoding="utf8"):
             ln = ln.rstrip("\n")
