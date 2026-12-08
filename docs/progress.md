@@ -69,3 +69,8 @@ $801EBDE4; the program's file table and the overlay clear table must follow any 
 - Control-room callouts (start menu / pilot select) subtitled, black box behind them (captures/callouts_menu.png);
   test_vs5 checked from boot: callouts on the menus, voice lines in Guld's first practice mission. Older test
   discs vs3/vs4 deleted.
+- Checked the one story voice line with no text (v05 9.8 s): it is voice clip 255, part of 6 clips (a short
+  Isamu / Yang / Lucy scene) that no scene list in the game uses: never heard, no subtitle needed.
+- Fixed the debrief jump discs for Isamu's scenes (16-27): before, they played Guld's script and voices with
+  Isamu's text (white bars at the end). Checked on T22: correct portraits, rows and ending.
+- Memory-card messages: still not seen on screen (menu input from saved states did not reach the card screen).

@@ -11,6 +11,7 @@ for f, a in string.gmatch(os.getenv("YM_LOADS") or "", "([^,@]+)@(%x+)") do p[#p
 local n, every, btn = tonumber(os.getenv("YM_FRAMES") or "1200"), tonumber(os.getenv("YM_EVERY") or "60"), os.getenv("YM_BTN")
 for f = 2, n, every do p[#p + 1] = { frame = f, shot = string.format("t%05d", f) } end
 if btn then for f = 10, n, 20 do p[#p + 1] = { frame = f, press = btn } end end
+for fr, k in string.gmatch(os.getenv("YM_PRESS") or "", "(%d+):(%a+)") do p[#p + 1] = { frame = tonumber(fr), press = k } end
 if os.getenv("YM_DUMPAT") then p[#p + 1] = { frame = tonumber(os.getenv("YM_DUMPAT")), dump = "mid" } end
 p[#p + 1] = { frame = n, shot = "end", dump = "end" }
 p[#p + 1] = { frame = n + 1, quit = true }

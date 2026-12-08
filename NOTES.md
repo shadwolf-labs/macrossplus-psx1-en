@@ -184,3 +184,10 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   lives in the movie player's resident area just below SETB $800AC650 (copied by MSTART before every movie;
   zero/untouched on all menu dumps); S00 holds only a trampoline after its VAB header that checks the block's
   start and end marks. The block forgets itself (CURBLK = 0) when its line is over.
+- Story voices are XA clips 0-279 (V.XA file 1, channel table $801EAB5C, {offset, length} sectors $801EAC74,
+  base = V.XA start; time in a channel = offset/32 * 0.2133 s). Debriefs (HARA1): Guld clip lists $80130134
+  (11 per scene, n*22 bytes), Isamu $8013104C; launch scenes (INITM $800E0958): Guld $800EF10C, Isamu
+  $800EF334 (12 per stage, 4 stages): Guld 259-279, Isamu 217-252. Clips 253-258 and 261 are in no list: never
+  played (a cut Isamu/Yang/Lucy scene, incl. v05 9.8 s "任せておけって…" = clip 255) -> no subtitle needed.
+- Debrief jump discs: HARA1 copies the pilot from $801F3B35 at its start; the jump must force that too (insert.py
+  does, 2026-12-08), else Isamu scenes play Guld's script and voices (white bars = rows past the picture).

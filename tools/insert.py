@@ -113,7 +113,8 @@ def patch(raw, off, old, new):
 def debrief_jump(out, k):
     """Test only. Main loop ($801B8684 jal run-mission -> nop): the story goes straight from the stage movie to
     the debrief (mode 4, overlay HARA1). HARA1 loads H0/T(0x104 + n) for Guld, T(0x110 + n) for Isamu, with
-    n = byte $801F3B34 and pilot = byte $801F3AC8: both reads become constants."""
+    n = byte $801F3B34 and pilot = byte $801F3AC8 (copied from $801F3B35 at HARA1's start): all three reads
+    become constants."""
     assert 4 <= k <= 27
     pilot, n = (0, k - 4) if k < 16 else (1, k - 16)
     exe = bytearray(out.get("SLPS_027.91") or open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
@@ -121,6 +122,9 @@ def debrief_jump(out, k):
     h1 = bytearray(out.get("P/HARA1.BIN") or open(os.path.join(paths.DISCDIR, "P/HARA1.BIN"), "rb").read())
     patch(h1, 0x208, 0x90423B34, 0x24020000 | n)   # lbu v0,$3B34(v0) -> addiu v0,zero,n
     patch(h1, 0x230, 0x90423AC8, 0x24020000 | pilot)   # lbu v0,$3AC8(v0) -> addiu v0,zero,pilot
+    # HARA1 starts by copying the pilot from $801F3B35 to $801F3AC8: make that the constant too, else the
+    # scene's script and voices stay Guld's while the text is Isamu's (wrong voices, rows past the picture)
+    patch(h1, 0xF4, 0x90423B35, 0x24020000 | pilot)    # lbu v0,$3B35(v0) -> addiu v0,zero,pilot
     out["SLPS_027.91"], out["P/HARA1.BIN"] = bytes(exe), bytes(h1)
 
 
