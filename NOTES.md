@@ -206,3 +206,6 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   after the last item of the list (walk to the closing packet $801EBE80).
 - Movies: entries 0-15 = story clips (moviesubs.entries()), 16 = opening M8 (song, no subtitles).
   MP_MOVIETEST=k (test only) plays clip k in the opening's slot.
+- V.XA re-check with 3 models (2026-12-08, work/audio/vxa_unmatched.tsv): the only speech without a picture line
+  is exactly the never-played clips 253 (ch22 "dragon-bird special"), 254 (ch2 Yang), 255 (ch5), 257 (ch0 Lucy),
+  258 (ch26): the cut Isamu/Yang/Lucy scene. Every played story clip has its (translated) picture line.

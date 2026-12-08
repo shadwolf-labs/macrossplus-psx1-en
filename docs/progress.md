@@ -106,3 +106,9 @@ Test discs: test_vs7 (full), test_end3 (TEST ONLY: jumps to the ending after the
 - Movie pictures scanned for burned-in text (every clip, both video channels, 1 frame a second, ffmpeg):
   no Japanese anywhere. Only English already in the picture (MACROSS PLUS logo, a CAUTION screen, MEDICAL
   kit, "Dedicated to you. Our future pioneers." at the end of M3). Nothing to redraw.
+- Story voices (V.XA) re-checked with all 3 models: every clip the game plays has its picture line (already
+  translated). The only extra speech is 5 clips no scene ever plays (a cut Isamu/Yang/Lucy scene) - no subtitles.
+- Sound banks: all 25 transcribed by 3 models; besides the subtitled callouts (S00) and mission voices (S07-S20)
+  only effects/breathing (models invent words on them).
+- Menus checked on test_vs7 (main menu, Key Setting, Sound Volume, Movie Viewer): all English; the control-room
+  callout subtitles show on every menu screen (captures/opt, snd, mov).
