@@ -12,6 +12,10 @@ for k in string.gmatch(os.getenv("YM_KEYS") or "", "[^,]+") do
     if k ~= "WAIT" then p[#p + 1] = { frame = f, press = k } end
     f = f + gap * 60
 end
+local tail = tonumber(os.getenv("YM_TAIL") or "0")      -- then screenshots every YM_EVERY frames for YM_TAIL s
+local every = tonumber(os.getenv("YM_EVERY") or "30")
+for g = 0, tail * 60 - 1, every do p[#p + 1] = { frame = f + g, shot = string.format("t%05d", g) } end
+f = f + tail * 60
 p[#p + 1] = { frame = f, shot = "end", state = "end", dump = os.getenv("YM_DUMP") and "end" or nil }
 p[#p + 1] = { frame = f + 1, quit = true }
 return p

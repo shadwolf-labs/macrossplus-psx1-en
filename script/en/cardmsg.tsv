@@ -1,0 +1,32 @@
+# Memory card messages (P/HARA5.BIN, 3 sheets of 10 rows; tools/cardmsg.py). SHEET:ROW<TAB>English
+# 0:0 is the Yes / No choice: "Yes|No" (each word sits where its Japanese word was, under the cursor box)
+0:0	Yes|No
+0:1	No memory card inserted.
+0:2	The Macross Plus data is corrupted.
+0:3	This memory card is not formatted.
+0:4	Format it?
+0:5	Formatting...
+0:6	Do not remove the memory card.
+0:7	Format complete.
+0:8	Format failed.
+0:9	Not enough free blocks.
+1:0	Game data already exists.
+1:1	Overwrite it?
+1:2	Saving...
+1:3	Save complete.
+1:4	Save failed.
+1:5	Try saving again?
+1:6	The game was not saved.
+1:7	Checking memory card...
+1:8	Checking file...
+1:9	The game data is corrupted.
+2:0	Loading...
+2:1	Load complete.
+2:2	Load failed.
+2:3	The memory card was not formatted.
+2:4	No game data found.
+2:5	There is no memory card in
+2:6	MEMORY CARD slot 1.
+2:7	Continue without saving?
+2:8	Load the game?
+2:9	Save the game?

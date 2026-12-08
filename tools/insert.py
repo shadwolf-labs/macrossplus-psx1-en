@@ -31,7 +31,7 @@ def is_story(f):
 def load_en():
     en = {}
     for p in sorted(glob.glob(os.path.join(paths.ROOT, "script", "en", "*.tsv"))):
-        if os.path.basename(p).startswith("prologue"):   # boot screens: tools/prologue.py
+        if os.path.basename(p).startswith(("prologue", "cardmsg")):   # tools/prologue.py, tools/cardmsg.py
             continue
         for ln in open(p, encoding="utf8"):
             ln = ln.rstrip("\n")
@@ -96,6 +96,10 @@ def files(log=print):
     out["P/HARA3.BIN"] = prologue.build()          # boot: publisher card + prologue crawl
     import title
     out.update(title.files())                       # title screen: copyright lines + translator credit
+    import cardmsg
+    out.update(cardmsg.files())                     # memory card messages
+    import moviesubs
+    out.update(moviesubs.files(log))                # movie subtitles (script/movies.json)
     return out
 
 
