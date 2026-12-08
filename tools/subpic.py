@@ -48,13 +48,39 @@ def font(name="DejaVuSans-Bold.ttf", size=10):
     return ImageFont.truetype(os.path.join(FONTS, name), size)
 
 
-def render(text, fnt, thresh=110, spacing=0):
-    """1-bit letter mask (list of rows of 0/1) for one line, cropped to its ink width (height = font box)."""
+# Hand-drawn digits for the small 1-bit launch text: at 10 px the font's 8 reads as "B" (user review 2026-12-07).
+DIGITS = {
+    "0": ".###.|##.##|##.##|##.##|##.##|##.##|.###.", "1": ".##..|###..|.##..|.##..|.##..|.##..|####.",
+    "2": ".###.|##.##|...##|..##.|.##..|##...|#####", "3": "####.|...##|...##|.###.|...##|...##|####.",
+    "4": "...##|..###|.#.##|#..##|#####|...##|...##", "5": "#####|##...|####.|...##|...##|##.##|.###.",
+    "6": ".###.|##...|####.|##.##|##.##|##.##|.###.", "7": "#####|...##|...##|..##.|..##.|.##..|.##..",
+    "8": ".###.|##.##|##.##|.###.|##.##|##.##|.###.", "9": ".###.|##.##|##.##|##.##|.####|...##|.###.",
+}
+
+
+def render(text, fnt, thresh=110, spacing=0, pixel_digits=None):
+    """1-bit letter mask (list of rows of 0/1) for one line, cropped to its ink width (height = font box).
+    pixel_digits: draw 0-9 from DIGITS (default: on for fonts of 12 px or less)."""
+    if pixel_digits is None:
+        pixel_digits = fnt.size <= 12
     asc, desc = fnt.getmetrics()
-    w = int(fnt.getlength(text)) + 4 + spacing * len(text)
+    w = int(fnt.getlength(text)) + 4 + spacing * len(text) + 2 * len(text)
     im = Image.new("L", (w, asc + desc + 2), 0)
     d = ImageDraw.Draw(im)
-    if spacing:
+    if pixel_digits and any(c in DIGITS for c in text):
+        cap = fnt.getbbox("H")[1] + 1          # top row of capitals in this image
+        x = 1.0
+        for ch in text:
+            if ch in DIGITS:
+                for yy, row in enumerate(DIGITS[ch].split("|")):
+                    for xx, c in enumerate(row):
+                        if c == "#":
+                            im.putpixel((round(x) + xx, cap + yy), 255)
+                x += 6 + spacing
+            else:
+                d.text((round(x), 1), ch, fill=255, font=fnt)
+                x += fnt.getlength(ch) + spacing
+    elif spacing:
         x = 1
         for ch in text:
             d.text((x, 1), ch, fill=255, font=fnt)

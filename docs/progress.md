@@ -27,3 +27,6 @@ dialogue sheets (24-px rows) are shown; scene jumps for review.
 - Debrief text box is narrower than the picture: limit now 195 px, 32 rows shortened, all 729 fit.
 - Test discs: test_t3 (all picture text, review disc), test_j04 (jump to debrief T04). t2, j05 deleted.
 - Next: first review (Guld launch 1 + debrief T04); then movie subtitles (phase 5).
+- Review fix: launch-text digits hand-drawn (8 read as B). test_t4 replaces t3 (t3 still open in the user's emulator).
+- Boot order seen (captures/boot2): Sony / PlayStation logos, Shoeisha logo, publisher card (JP), prologue crawl
+  (JP), opening song movie, title. Next: publisher card + prologue crawl + title credit.
