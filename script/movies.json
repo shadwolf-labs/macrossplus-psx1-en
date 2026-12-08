@@ -28,7 +28,13 @@
 "M2_a0": [
 [38.20, 44.20, "What are you doing!? Follow the test menu!"],
 [45.74, 48.50, "This is completely haywire."],
-[48.94, 52.30, "Look! Tracking camera three!"]
+[48.94, 52.30, "Look! Tracking camera three!"],
+[63.00, 64.60, "N-no way..."],
+[79.00, 80.80, "Don't play games with me..."]
+],
+"M2_a1": [
+[19.20, 21.20, "One more!"],
+[25.00, 26.40, "Here it comes!"]
 ],
 "M3_a0": [
 [87.90, 92.20, "Somehow I feel like I was having a weird dream."],
@@ -37,6 +43,9 @@
 [98.24, 99.20, "Huh?"],
 [100.08, 102.50, "Off-key as ever."],
 [106.62, 107.60, "I heard it."]
+],
+"M3_a1": [
+[42.00, 45.00, "Why...?"]
 ],
 "M4_a0": [
 [7.46, 9.02, "What does it feel like?"],
@@ -55,6 +64,7 @@
 ],
 "M5_a0": [
 [2.32, 5.46, "What on earth happened?\nEven monkeys fall from trees, huh?"],
+[11.00, 14.20, "Heh, this'll be fun! Bring it on!"],
 [27.06, 29.62, "Will those two be all right?"],
 [29.62, 33.50, "Even without live ammo,\nthey'll damage the planes like that!"],
 [33.64, 34.80, "What's all this commotion!?"],
@@ -88,6 +98,7 @@
 [62.34, 65.34, "But it's too late."],
 [66.86, 69.40, "Isamu is mine."],
 [78.56, 83.64, "Got it! It's behind the main antenna!\nDirectly below, 13-D!"],
+[90.80, 93.40, "Isamu... is that you, Isamu?"],
 [99.12, 100.40, "Isamu!"],
 [100.42, 105.24, "Run!"],
 [116.16, 116.96, "Run!"],
