@@ -198,22 +198,31 @@ DR_ADD:                     # screen position: relative to the drawing offset of
     lh t6, %lo(DRAWENV+10)(t0)
     subu t4, t4, t3         # dx
     subu t6, t6, t5         # dy
+    lh t7, %lo(DRAWENV+6)(t0)   # clip height: 480-line screens (menus, story debriefs) get the picture at
+    addiu t8, zero, SY          # double height (else squashed), at the bottom of the screen
+    slti t9, t7, 400
+    xori t9, t9, 1              # t9 = 1: double height
+    beq t9, zero, DA_Y
+    nop
+    addiu t8, t7, YBOT2
+DA_Y:
     addiu t3, zero, SX
     subu t3, t3, t4         # x0
-    addiu t5, zero, SY
-    subu t5, t5, t6         # y0
+    subu t5, t8, t6         # y0
     lw t6, %lo(CUR)(s1)     #BOX black box behind the text (menus: the game's own text is under it):
     nop                     #BOX the 4 bytes before the text = {x, y, width / 2, height}
     addu t6, t6, s1         #BOX
     lbu t7, -4(t6)          #BOX
     lbu t8, -3(t6)          #BOX
     addu t7, t7, t3         #BOX
+    sllv t8, t8, t9         #BOX
     addu t8, t8, t5         #BOX
     sh t7, 8(t2)            #BOX
     sh t8, 10(t2)           #BOX
     lbu t7, -2(t6)          #BOX
     lbu t8, -1(t6)          #BOX
     sll t7, t7, 1           #BOX
+    sllv t8, t8, t9         #BOX
     sh t7, 12(t2)           #BOX
     sh t8, 14(t2)           #BOX
     sh t3, PO+8(t2)
@@ -221,7 +230,9 @@ DR_ADD:                     # screen position: relative to the drawing offset of
     sh t5, PO+18(t2)
     sh t3, PO+24(t2)
     addiu t3, t3, TW
-    addiu t5, t5, TH
+    addiu t6, zero, TH
+    sllv t6, t6, t9
+    addu t5, t5, t6
     sh t3, PO+16(t2)
     sh t5, PO+26(t2)
     sh t3, PO+32(t2)
@@ -458,7 +469,7 @@ def consts():
                 VSYNC=VSYNC, DRAWENV=DRAWENV, VARS=VARS, MAGIC=MAGIC, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TWH=TW // 4, TH=TH,
                 TW=TW, TWORDS=TW * TH // 8, TBYTES=TW * TH // 2, SX=SX, SY=SY, SX2=SX + TW, SY2=SY + TH,
                 TUV0=v0 << 8, TUV1=(TW - 1) | v0 << 8, TUV2=(v0 + TH - 1) << 8, TUV3=(TW - 1) | (v0 + TH - 1) << 8,
-                TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4))
+                TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4), YBOT2=-(2 * TH + 4))
 
 
 def subst(src, c):

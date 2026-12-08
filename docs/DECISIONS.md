@@ -37,3 +37,7 @@ Never part of the release. Reverse: just don't build them.
 - Each line shows for the sample's length + 0.4 s (at least 1.25 s), or until the next line of that bank.
 - The menu callouts are background chatter (several per second at times): every one gets a subtitle; the next
   one replaces the previous. Reverse: remove S00 lines from script/en/voices.tsv.
+- 480-line screens (start menu, pilot select, story debriefs): the voice-subtitle picture is drawn at double
+  height (not squashed) at the bottom of the screen (y 432-476): below / inside the lower empty part of the
+  debrief dialogue box, over decoration on the menus. 240-line screens (missions): unchanged. Reverse:
+  voicesubs.py DA_Y (YBOT2).
