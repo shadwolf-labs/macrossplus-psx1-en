@@ -41,3 +41,21 @@ Never part of the release. Reverse: just don't build them.
   height (not squashed) at the bottom of the screen (y 432-476): below / inside the lower empty part of the
   debrief dialogue box, over decoration on the menus. 240-line screens (missions): unchanged. Reverse:
   voicesubs.py DA_Y (YBOT2).
+
+## 2026-12-08 Staff roll (ending)
+- English as caption cards in the black bar under the roll (y 432-476, black box, same small font as the voice
+  subtitles); the Japanese roll itself is untouched (its names are packed kanji strips: English cannot replace
+  them in place). Each card follows the roll's own frame counter, so it stays in step at any CD speed.
+  Reverse: remove endcredits.files() from tools/insert.py.
+- Long name lists (key animation, in-between check, backgrounds, camera operators, CG staff, production
+  assistants, research cooperation ...) get the role only, as in Yamato Game 2. Main staff and the cast are named.
+- Name spellings: the OVA's own English credits (Macross Compendium) where they exist (e.g. Katsufumi Haryu,
+  Mitsunori Kataama, MASAYUKI); else our reading of the kanji. Deviations from the Compendium: Concert animation
+  森本晃司 = Koji Morimoto (Compendium "Mitsushi"), editor 掛須秀一 = Shuichi Kakesu (Compendium "Hideichi
+  Kakematsu"). Game staff readings (R Co. / Hiroyuki Otsuki, Toshio Inomata, Takahiro Uchiyama, Takahiro Hara,
+  Juichi Niibori, Atsuhiro Hirosawa, Takeshi Takenaka ...) are our readings and could be wrong: the user may
+  correct any of them in tools/endcredits.py CARDS.
+- English already on the roll (music crew, song titles) gets an empty card.
+- Where the block lives: its own sectors in the free space at the end of the data track, registered as the
+  unused file number $40F; a 56-byte loader in the program (in libgpu's "GPU timeout" message, printed only if
+  the GPU hangs) loads it after HARA2 handles T37. Reverse: as above.

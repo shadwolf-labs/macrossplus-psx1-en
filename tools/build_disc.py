@@ -103,7 +103,12 @@ class Image:
 
 def build(name, files=None, move=(), log=print):
     norm = lambda p: "/" + p.replace("\\", "/").lstrip("/")
-    files = {norm(k): v for k, v in (files or {}).items()}
+    files = dict(files or {})
+    # "@ADDR" (hex, a program address of an unused {CdlLOC, size} entry of its position tables): data that is no
+    # disc file: written to the free sectors at the end; the entry is pointed at it (e.g. the end-credits block,
+    # loaded by number with the game's own loader)
+    blobs = {int(k[1:], 16): files.pop(k) for k in list(files) if k.startswith("@")}
+    files = {norm(k): v for k, v in files.items()}
     move = {norm(m) for m in move}
     out_dir = os.path.join(paths.ROOT, "test_" + name)
     os.makedirs(out_dir, exist_ok=True)
@@ -184,7 +189,16 @@ def build(name, files=None, move=(), log=print):
             used[path] = (free, n)
             log(f"{path}: {len(data)} bytes moved {rec[2]} -> {free}")
             free += n
-    fix_position_table(img, recs, changed, log)
+    extra = {}
+    for addr, data in sorted(blobs.items()):
+        n = (len(data) + 2047) // 2048
+        if free + n > end:
+            raise SystemExit(f"no room for the data of entry {addr:#x} ({n} sectors, {end - free} free)")
+        img.write_file(free, data)
+        extra[addr] = (free, len(data))
+        log(f"entry {addr:#x}: {len(data)} bytes at {free}")
+        free += n
+    fix_position_table(img, recs, changed, log, extra)
     img.f.close()
     cue = base + ".cue"
     with open(cue, "w") as c:
@@ -201,7 +215,7 @@ def bcd_loc(lba):
     return bytes((b(m), b(sec), b(fr), 0))
 
 
-def fix_position_table(img, recs, changed, log):
+def fix_position_table(img, recs, changed, log, extra=None):
     """The program does not read the disc directory: it keeps every file's position and size in tables of
     {CdlLOC (BCD min, sec, sector, 0), u32 size} in its own data (e.g. $801EA860 = the P/ files). A file whose
     position or size changed must be updated there, or the game loads the old size from the old place."""
@@ -220,6 +234,11 @@ def fix_position_table(img, recs, changed, log):
         exe[i:i + 8] = bcd_loc(nl) + struct.pack("<I", nsz)
         n += 1
         log(f"{path}: position table entry at program offset {i:#x} updated")
+    for addr, (lba, size) in (extra or {}).items():
+        i = addr - 0x801B6800
+        assert exe[i:i + 8] == bytes(8), f"entry {addr:#x} is in use"
+        exe[i:i + 8] = bcd_loc(lba) + struct.pack("<I", size)
+        n += 1
     if n:
         img.write_file(rec[2], bytes(exe))
 

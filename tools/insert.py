@@ -103,6 +103,8 @@ def files(log=print):
     out.update(moviesubs.files(log))                # movie subtitles (script/movies.json)
     import voicesubs
     out.update(voicesubs.files(log, out.get("SLPS_027.91")))   # mission voice subtitles (script/en/voices.tsv)
+    import endcredits
+    out.update(endcredits.files(log, out.get("SLPS_027.91")))               # staff roll captions
     return out
 
 
