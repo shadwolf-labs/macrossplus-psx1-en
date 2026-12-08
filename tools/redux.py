@@ -73,10 +73,14 @@ def main():
     cmd = [paths.REDUX, "-cli", f"-portable={os.path.join(out, 'cfg')}", "-bios", bios, "-iso", disc,
            *os.environ.get("YM_REDUX_ARGS", "-interpreter").split(),
            "-run", "-dofile", os.path.join(paths.ROOT, "tools", "redux", "drive.lua")]
-    p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
-    for line in p.stdout.splitlines():
-        if line.startswith(("F", "HIT", "YM")) or "rror" in line:
-            print(line)
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    with open(os.path.join(out, "log.txt"), "w") as log:       # streamed: survives a frozen emulator
+        for line in p.stdout:
+            log.write(line)
+            log.flush()
+            if line.startswith(("F", "HIT", "YM")) or "rror" in line:
+                print(line.rstrip(), flush=True)
+    p.wait()
     convert(out)
     return p.returncode
 

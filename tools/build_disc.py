@@ -125,6 +125,8 @@ def build(name, files=None, move=(), log=print):
         lba = used[path][0]
         return lba + n <= end and all(q == path or l + k <= lba or l >= lba + n for q, (l, k) in used.items())
 
+    changed = {}   # path: (old lba, old size, new lba, new size) -> the program's own position table (see below)
+
     # moved files first: a file may then grow into the sectors they leave free
     for path in sorted(set(move)) + sorted(set(files) - set(move)):
         rec = recs[path]
@@ -137,6 +139,7 @@ def build(name, files=None, move=(), log=print):
             img.write_file(rec[2], data)
             for k in range(n, old_n):  # sectors no longer used: keep them as zeroed data sectors
                 img.put(rec[2] + k, make_sector(rec[2] + k, b"", False))
+            changed[path] = (rec[2], rec[3], rec[2], len(data))
             img.set_record(rec, rec[2], len(data))
             used[path] = (rec[2], n)
             log(f"{path}: {len(data)} bytes in place at {rec[2]}")
@@ -144,12 +147,14 @@ def build(name, files=None, move=(), log=print):
             if free + n > end:
                 raise SystemExit(f"no room for {path} ({n} sectors, {end - free} free)")
             img.write_file(free, data)
+            changed[path] = (rec[2], rec[3], free, len(data))
             img.set_record(rec, free, len(data))
             for k in range(old_n):  # blank the old copy, so nothing can still read it by a fixed position
                 img.put(rec[2] + k, make_sector(rec[2] + k, b"", k == old_n - 1))
             used[path] = (free, n)
             log(f"{path}: {len(data)} bytes moved {rec[2]} -> {free}")
             free += n
+    fix_position_table(img, recs, changed, log)
     img.f.close()
     cue = base + ".cue"
     with open(cue, "w") as c:
@@ -157,6 +162,36 @@ def build(name, files=None, move=(), log=print):
                 f'FILE "{os.path.basename(out_bin2)}" BINARY\n  TRACK 02 AUDIO\n    INDEX 00 00:00:00\n'
                 f'    INDEX 01 00:02:00\n')
     return cue
+
+
+def bcd_loc(lba):
+    m, rest = divmod(lba + 150, 75 * 60)
+    sec, fr = divmod(rest, 75)
+    b = lambda v: (v // 10) << 4 | v % 10
+    return bytes((b(m), b(sec), b(fr), 0))
+
+
+def fix_position_table(img, recs, changed, log):
+    """The program does not read the disc directory: it keeps every file's position and size in tables of
+    {CdlLOC (BCD min, sec, sector, 0), u32 size} in its own data (e.g. $801EA860 = the P/ files). A file whose
+    position or size changed must be updated there, or the game loads the old size from the old place."""
+    exe_path = "/SLPS_027.91"
+    rec = recs[exe_path]
+    exe = bytearray(img_read(img, rec))
+    n = 0
+    for path, (ol, osz, nl, nsz) in changed.items():
+        if path == exe_path or (ol, osz) == (nl, nsz):
+            continue
+        old = bcd_loc(ol) + struct.pack("<I", osz)
+        k = exe.count(old)
+        if k != 1:
+            raise SystemExit(f"{path}: {k} entries in the program's position table (expected 1)")
+        i = exe.find(old)
+        exe[i:i + 8] = bcd_loc(nl) + struct.pack("<I", nsz)
+        n += 1
+        log(f"{path}: position table entry at program offset {i:#x} updated")
+    if n:
+        img.write_file(rec[2], bytes(exe))
 
 
 def img_read(img, rec):

@@ -147,3 +147,13 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   y 198-239 black, full width -> subtitles there, uploaded as 24-bit lines.
 - $800D3800-$800DFFFF is zero during movies but holds data during missions: not used.
 - Emulator runs and Whisper cannot run together (headless Redux needs the GPU).
+
+## The program's own file position table (2026-12-08) - IMPORTANT for any file that grows or moves
+- The game never reads the disc directory: the program keeps {CdlLOC BCD min,sec,sector,0 ; u32 size} for every
+  file in tables in its data (pointers at $801EA950; P/ files at $801EA860, MOVIE.BIN = entry 5 at program offset
+  $34088). A grown/moved file loads with the OLD size from the OLD place unless that entry changes.
+  tools/build_disc.py now updates the entry for every file whose position or size changed (fix_position_table).
+- After loading an overlay the game zeroes {start, words} from a second table at $801E9D60 (8 bytes per
+  overlay; entry 5 = MOVIE.BIN $80053760-$800D37E4). moviesubs.py starts MOVIE's range after its own tail.
+- Debugging freezes: Redux pauses (0 % CPU) on a CPU exception; tools/redux.py now streams the emulator log to
+  OUTDIR/log.txt ("First chance exception: ... from ADDR").

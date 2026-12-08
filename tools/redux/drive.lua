@@ -123,6 +123,12 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                                 a, frame, tonumber(r.pc), tonumber(g.ra), tonumber(g.a0), tonumber(g.a1),
                                 tonumber(g.a2), tonumber(g.a3), tonumber(g.sp), tonumber(g.s0), tonumber(g.s1),
                                 tonumber(g.s2), tonumber(g.s3), tonumber(g.s4), tonumber(g.s5), tonumber(g.s6), tonumber(g.s7)))
+                            if s.memat then  -- also print YM bytes at a fixed address (memat, memlen)
+                                local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())
+                                local t = {}
+                                for i = 0, (s.memlen or 64) - 1 do t[#t + 1] = string.format("%02x", mem[bit.band(s.memat + i, 0x1FFFFF)]) end
+                                print("HITMEM " .. table.concat(t, " "))
+                            end
                             if s.a0bytes then  -- also print memory at a0 (e.g. the RECT of LoadImage)
                                 local a0 = tonumber(g[s.reg or "a0"])
                                 local mem, mask = ffi.cast("uint8_t*", PCSX.getMemPtr()), 0x1FFFFF

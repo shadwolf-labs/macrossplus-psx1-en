@@ -16,6 +16,9 @@ Hooks (static patches in MOVIE.BIN):
             the line set not in use and bumps GEN.
   $80050758 jal LoadImage -> jal SLICEHOOK (MDEC strip callback): uploads the strip as before; on the first strip
             of a frame, if that frame buffer has not got the current GEN yet, uploads the two lines too.
+After loading an overlay the game zeroes its range from a table ($801E9D60, entry 5 = MOVIE: $80053760-$800D37E4);
+that would wipe the tail, so the entry now starts at the end of the tail (the player's own variables
+$80053760-$800537CF are shipped as zeros in the file instead).
 Memory: the tops of the two VLC buffers ($800637D0 and $8008B7D0, 160 KB each, for full-screen movies; the 208x176
 story clips use ~26 KB, the theoretical worst case 112 KB): line set A $80084650.., resident code/font/list +
 line set B $800A8800..$800B37D0.
@@ -486,14 +489,26 @@ def build(log=print):
         target = tail_at if lab == "MSTART" else sym[lab]
         struct.pack_into("<I", raw, o, 0x0C000000 | (target >> 2) & 0x3FFFFFF)
     out = bytes(raw) + tail
+    out += bytes((-len(out)) % 4)
+    global TAIL_END
+    TAIL_END = BASE + len(out)
     log(f"movie subtitles: {len(lists)} movies, {sum(len(r) for r in lists.values())} lines; MOVIE.BIN "
         f"14176 -> {len(out)} bytes; resident {end - RES} of {SETB - RES} bytes")
     assert tail_at + len(tail) < 0x800637D0
     return out
 
 
+CLEARTAB = 0x801E9D60 + 5 * 8   # the game zeroes {start, words} of each overlay after loading it; MOVIE.BIN's
+BSS_END = 0x800D37E4             # range $80053760-$800D37E4 would wipe our tail: it now starts after the tail
+
+
 def files(log=print):
-    return {FILE: build(log)}
+    mv = build(log)
+    exe = bytearray(open(os.path.join(paths.DISCDIR, "SLPS_027.91"), "rb").read())
+    o = CLEARTAB - 0x801B6800
+    assert struct.unpack_from("<II", exe, o) == (0x80053760, (BSS_END - 0x80053760) // 4)
+    struct.pack_into("<II", exe, o, TAIL_END, (BSS_END - TAIL_END) // 4)
+    return {FILE: mv, "SLPS_027.91": bytes(exe)}
 
 
 if __name__ == "__main__":
