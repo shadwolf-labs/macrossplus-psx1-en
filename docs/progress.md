@@ -49,3 +49,20 @@ Learned:
 Next: confirm mv2 on screen; 3-model transcripts of movies; translate movies; voice-subtitle engine (hook the
 sound key-on + draw a sprite each frame) for S00 callouts and mission voices; memory-card screen check.
 For the user to decide: "GULD GOA BOMAN" on the original English pilot spec sheet - fix to BOWMAN or keep?
+- Movie subtitles WORK: dummy lines seen under the picture in the first story movie (test_mv4, captures/mv4).
+  The freeze was the game's own file table: the program keeps every file's position and size (it never reads
+  the disc directory), so the enlarged MOVIE.BIN loaded short. tools/build_disc.py now updates that table for
+  every file that moves or grows; a second table that zeroes each overlay's memory after loading was adjusted.
+- Mission voices: found how they play (each exchange = a tiny sequence of 3 samples; confirmed: Guld's
+  practice-1 line = S11_15..17). Voice-subtitle engine written (tools/voicesubs.py): a 250-byte stub in unused
+  debug text of the program + a block (code, font, English) stored in each stage's sound bank, which the game
+  keeps in memory during that stage. Disc builder repacks the sound banks at the end of the disc. Testing
+  (test_vs1).
+- S00 control-room callouts are background chatter inside two multi-channel sequences; scene not found yet.
+- Mission voice subtitles WORK on screen (captures/voicesubs_first.png: Guld's practice 1, "The plane is in top
+  condition." / "All that's left is for me to deliver results."). Bugs found and fixed on the way: a freeze
+  (sprite linked after the graphics library's shared end packet), the sprite removed before it was drawn (two
+  drawing lists a frame), and the position (this game draws relative to the screen centre).
+  Clean disc test_vs3 being checked from boot.
+Learned: drawing lists here run from the top slot down to org[0]; drawing offset = libgpu's DRAWENV copy at
+$801EBDE4; the program's file table and the overlay clear table must follow any file change.
