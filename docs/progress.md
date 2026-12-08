@@ -73,7 +73,8 @@ $801EBDE4; the program's file table and the overlay clear table must follow any 
   Isamu / Yang / Lucy scene) that no scene list in the game uses: never heard, no subtitle needed.
 - Fixed the debrief jump discs for Isamu's scenes (16-27): before, they played Guld's script and voices with
   Isamu's text (white bars at the end). Checked on T22: correct portraits, rows and ending.
-- Memory-card messages: still not seen on screen (menu input from saved states did not reach the card screen).
+- Memory-card messages seen on screen in English (main menu LOAD: "Load the game? Yes / No", "There is no memory
+  card in MEMORY CARD slot 1."): captures/cardmsg_onscreen.png. The other messages need a real card (not checked).
 - The callouts also play on the story debrief screens: on all 480-line screens the subtitles are now double
   height at the bottom (captures/callouts_debrief.png, callouts_480.png). test_vs6 checked: menus, pilot select,
   first mission, debrief T22 (jump disc). vs5 deleted.

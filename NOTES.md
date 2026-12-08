@@ -118,7 +118,8 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
 
 ## Memory card messages (P/HARA5.BIN, tools/cardmsg.py, script/en/cardmsg.tsv)
 - 3 sheets 256x240 4-bit at VRAM x 320/384/448, 10 rows of 24 px, story palette. Sprite records $41BC..$4904,
-  whole 256-wide rows; row 0:0 = Yes / No (centres x 18 and 102). Not yet seen on screen.
+  whole 256-wide rows; row 0:0 = Yes / No (centres x 18 and 102). Seen on screen: title START x4 -> main menu
+  (STORY GAME / VS GAME / OPTION / SAVE / LOAD), DOWN x4 + CIRCLE = LOAD; CROSS = back.
 
 ## Audio survey 2 (2026-12-07)
 - M.XA / N.XA: 8 stereo channels each (music + Sharon Apple songs: lyrics only, no subtitles). The many sectors
