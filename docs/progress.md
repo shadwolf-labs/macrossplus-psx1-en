@@ -172,3 +172,5 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   work/release, temp files. Kept: test_vs12 (full disc = 1.0.1), test_end7 (staff roll check), test_j04c (user's),
   work/disc + work/tims + work/lines (needed to build), work/audio (movie audio/transcripts, for the Manga pass),
   work/release (1.0.1 patch). Asked the user about EBOOT.PBP (not ours) and test_j04c.
+- 1.0.1 published (user: yes): github release v1.0.1 = staff-roll caption fix; downloaded asset md5 = local patch.
+  EBOOT.PBP and test_j04c deleted (user). Test discs now: test_vs12 (full = 1.0.1), test_end7 (ending jump).
