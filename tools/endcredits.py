@@ -257,7 +257,12 @@ CW_L:
     and t9, t8, t5
     beq t9, t5, DA_LINK     # the next one ends the list (the closing packet): link here
     nop
-    move t3, t6
+    lw t9, 0(t9)            # the one after next (read at its 0x00xxxxxx address: the same RAM)
+    nop
+    and t9, t9, t5
+    beq t9, t5, DA_LINK     # the one after next is the closing packet: link before the next one. That next
+    nop                     # item ($801EBE94) is shared by both lists and rebuilt by the game right after
+    move t3, t6             # GsDrawOt, while a real GPU is still drawing the list (PCSX-Redux draws instantly)
     b CW_L
     move t4, t8
 CW_OURS:                    # one of ours (from a list not reset): take its place
@@ -323,7 +328,7 @@ def block():
     t37 = os.path.getsize(os.path.join(paths.DISCDIR, T37))
     at = (T37AT + t37 + 15) & ~15
     c = vs.consts()
-    c.update(TVX=448, TVY=480, TCX=448, TCY=504, YBOT2=-(2 * vs.TH + 36))   # captions end at line 444 of 480, inside what a TV shows
+    c.update(TVX=448, TVY=480, TCX=448, TCY=504, YBOT2=-(2 * vs.TH + 20))   # captions end at line 460 of 480 (DuckStation shows ~14-466), as the menus
     v0 = c["TVY"] - 256
     c.update(TUV0=v0 << 8, TUV1=(vs.TW - 1) | v0 << 8, TUV2=(v0 + vs.TH - 1) << 8,
              TUV3=(vs.TW - 1) | (v0 + vs.TH - 1) << 8, TCLUT=(c["TCY"] << 6) | (c["TCX"] >> 4),
@@ -340,8 +345,9 @@ def block():
     assert src.count(".word 0x60000000, 0, 0  #BOX") == 2
     src = src.replace(".word 0x60000000, 0, 0  #BOX", ".word 0xe3000000, AREAE4, 0x60000000, 0, 0  #BOX")
     # the roll's two black bars (GsSortBoxFill, priority 0) come after org[0] and would cover the caption:
-    # link the caption after the LAST item of the list instead (just before its closing packet). That item is a
-    # packet the game rebuilds every frame, so nothing needs undoing (VARS' undo only touches the list itself).
+    # link the caption after them instead: the list ends bars -> shared item $801EBE94 -> closing packet, and the
+    # caption goes before the shared item (the game rewrites that one right after GsDrawOt, before a real GPU
+    # has reached it: linked after it, the caption showed in PCSX-Redux only, not in DuckStation).
     a = src.index("    lw t4, 0(t3)            # its tag")
     b = src.index("DA_LINK:")
     src = src[:a] + WALK + src[b:]
