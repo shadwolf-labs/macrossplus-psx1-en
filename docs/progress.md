@@ -150,3 +150,11 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   test_m1c replaces test_m1b; test_vs10 rebuilt.
 - "Know-how" -> "Brain wave control system" / "Brain waves, beta wave: flat" (M0_a0; only place). test_vs11 is the
   full disc now; test_vs10 to delete once DuckStation lets go of it.
+
+## 2026-12-08 Release 1.0 (user: "the game is ready for 1.0 go ahead and publish")
+- Track 1 checked against Redump (libretro mirror of the Redump DAT, redump.org itself unreachable): size, CRC,
+  MD5, SHA-1 all match. tools/release.py (from Yamato) builds without test hooks, patches Track 1 only (Track 2
+  unchanged), checks the patch reproduces the disc (= test_vs11). Patch 4.9 MB, work/release/.
+- README (screenshots/ from Redux captures), pushed to github.com/shadwolf-labs/macrossplus-psx1-en, release v1.0.
+- Not tried in Delta Patcher / xdelta3 (none on this PC); vcdiff.py is the Yamato one used for its releases.
+- User's plan: later pass over the subtitles to match the Manga Video wording, then a full play-through.
