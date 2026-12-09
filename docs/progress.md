@@ -143,3 +143,5 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
 - Low-subtitle check (user): gameplay voice subtitles end at 188 of 240 (fine); movies fixed above; staff roll
   captions moved up (checked in Redux, test_end5 replaces test_end4); debrief voice subtitles are as low as the
   movies were, but moving them up covers the game's 3rd dialogue row -> user to check test_j04d in DuckStation.
+- User: menu and debrief subtitles cut off in DuckStation. Fixed: menus up 16 lines, debriefs at the top of the
+  screen (checked in Redux, captures/j04e). test_j04e replaces test_j04d; test_vs10 rebuilt.

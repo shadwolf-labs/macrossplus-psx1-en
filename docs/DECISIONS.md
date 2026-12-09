@@ -87,3 +87,10 @@ Never part of the release. Reverse: just don't build them.
   (endcredits.py YBOT2). Reverse: remove YBOT2 from the c.update in endcredits.block().
 - Debrief / menu voice subtitles: also end at 476 of 480, but moving them up makes the black box cover the game's
   third dialogue row (tried, captures/j04d). Left as is until the user checks test_j04d in DuckStation.
+
+## 2026-12-08 Subtitles on 480-line screens (menus, debriefs) moved inside what a TV shows
+- Measured in the user's DuckStation (START MENU screenshot): lines ~14-466 of 480 are visible. Menu / pilot
+  screen subtitles now end at line 460 (were 476): voicesubs.py YBOT2 = -(2 * TH + 20).
+- Story debriefs (mode byte $801F3B62 = 4): the dialogue box fills the bottom, so the radio-chatter subtitles go
+  to the top of the screen (lines 24-68, over the frame decoration; user agreed they can't go up at the bottom).
+  Reverse: remove the 6 lines after "addiu t8, t7, YBOT2" in voicesubs.py BLOCK; YBOT2 back to -(2 * TH + 4).

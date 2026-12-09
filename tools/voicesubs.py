@@ -205,6 +205,13 @@ DR_ADD:                     # screen position: relative to the drawing offset of
     beq t9, zero, DA_Y
     nop
     addiu t8, t7, YBOT2
+    lui t7, 0x801F              # story debrief (mode byte $801F3B62 = 4): its dialogue box fills the bottom,
+    lbu t7, 0x3B62(t7)          # so the subtitle goes to the top of the screen instead
+    nop
+    addiu t7, t7, -4
+    bne t7, zero, DA_Y
+    nop
+    addiu t8, zero, YTOP2
 DA_Y:
     addiu t3, zero, SX
     subu t3, t3, t4         # x0
@@ -469,7 +476,7 @@ def consts():
                 VSYNC=VSYNC, DRAWENV=DRAWENV, VARS=VARS, MAGIC=MAGIC, TVX=TVX, TVY=TVY, TCX=TCX, TCY=TCY, TWH=TW // 4, TH=TH,
                 TW=TW, TWORDS=TW * TH // 8, TBYTES=TW * TH // 2, SX=SX, SY=SY, SX2=SX + TW, SY2=SY + TH,
                 TUV0=v0 << 8, TUV1=(TW - 1) | v0 << 8, TUV2=(v0 + TH - 1) << 8, TUV3=(TW - 1) | (v0 + TH - 1) << 8,
-                TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4), YBOT2=-(2 * TH + 4))
+                TCLUT=(TCY << 6) | (TCX >> 4), TTPAGE=(TVX // 64) | (1 << 4), YBOT2=-(2 * TH + 20), YTOP2=24)   # 480-line screens: text ends at line 460 (DuckStation shows ~14-466); debriefs: lines 24-68
 
 
 def subst(src, c):
