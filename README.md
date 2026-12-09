@@ -3,7 +3,7 @@
 An English fan translation of *Macross Plus - Game Edition* (マクロスプラス －ゲームエディション－,
 Takara / Shoeisha, 2000, SLPS-02791) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.0** (8 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.1** (8 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -40,12 +40,12 @@ Only Track 1 (the data track) is patched. Track 2 (the CD audio) and the `.cue` 
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Macross Plus - Game Edition (Japan) (Track 1).bin` (SLPS-02791) | `Macross.Plus.-.Game.Edition.Japan.Track.1.English.1.0.xdelta` |
+| `Macross Plus - Game Edition (Japan) (Track 1).bin` (SLPS-02791) | `Macross.Plus.-.Game.Edition.Japan.Track.1.English.1.0.1.xdelta` |
 
 Apply the patch to the Track 1 `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or
 another xdelta patcher. Keep the patched file's name as `Macross Plus - Game Edition (Japan) (Track 1).bin`
 (or edit the `.cue` to match), next to the original Track 2 `.bin` and the `.cue`.
-The patch refuses a file that is not the right dump.
+The patch refuses a file that is not the right dump. Tested with Delta Patcher 3.1.6.
 
 Checksums before patching (Redump):
 
@@ -58,7 +58,7 @@ Track 1 after patching:
 
 | File | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
-| Track 1 (English 1.0) | 556,344,432 | 7705D609 | f8d71b97809dfc429ddb3bf39cb47fa0 | 450d4adf09469c2e4c47a3111a3845b5e50dff0b |
+| Track 1 (English 1.0.1) | 556,344,432 | 8C33AD3E | 241ce0cad55b76c8509e2f00658c8eae | 6246010a0c421633866414d6dbb15a2163fffb3b |
 
 The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
 
@@ -89,4 +89,6 @@ own the original game.
 
 ## Version history
 
+- **1.0.1** (2026-12-08): the English staff-roll captions now show on DuckStation and real hardware (in 1.0
+  they appeared only in some emulators), a little lower so a TV does not cut them off.
 - **1.0** (2026-12-08): first release.
