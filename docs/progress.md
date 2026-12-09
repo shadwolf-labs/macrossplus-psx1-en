@@ -158,3 +158,13 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
 - README (screenshots/ from Redux captures), pushed to github.com/shadwolf-labs/macrossplus-psx1-en, release v1.0.
 - Not tried in Delta Patcher / xdelta3 (none on this PC); vcdiff.py is the Yamato one used for its releases.
 - User's plan: later pass over the subtitles to match the Manga Video wording, then a full play-through.
+
+## 2026-12-08 Staff roll captions missing on DuckStation (found by the user after the 1.0 release)
+- Cause: the caption was linked after the last item of the draw list ($801EBE94, shared by both lists); the game
+  rewrites that item right after GsDrawOt, before a real GPU has drawn that far. PCSX-Redux draws a list
+  instantly, so it showed there only. Found with the user's DuckStation save state (RAM/VRAM read from the
+  uncompressed .sav; edited copies loaded with -statefile). Fix: link after the two black bars, before the shared
+  item. Captions now end at line 460. Checked: DuckStation (state with the new block) and Redux (whole roll,
+  captures/end12). Lesson: check every new drawing hook in DuckStation too, not only Redux.
+- 1.0.1 patch built (work/release) and applied with the real Delta Patcher (tools/deltapatcher_test.ps1, from
+  Gatchaman): result identical (md5 241ce0ca...). Not yet published - waiting for the user.
