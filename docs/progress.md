@@ -168,3 +168,7 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   captures/end12). Lesson: check every new drawing hook in DuckStation too, not only Redux.
 - 1.0.1 patch built (work/release) and applied with the real Delta Patcher (tools/deltapatcher_test.ps1, from
   Gatchaman): result identical (md5 241ce0ca...). Not yet published - waiting for the user.
+- Cleanup (user request): deleted test_vs11, test_end6, test_m7c, test_m1c, test_j04e, captures/, old 1.0 files in
+  work/release, temp files. Kept: test_vs12 (full disc = 1.0.1), test_end7 (staff roll check), test_j04c (user's),
+  work/disc + work/tims + work/lines (needed to build), work/audio (movie audio/transcripts, for the Manga pass),
+  work/release (1.0.1 patch). Asked the user about EBOOT.PBP (not ours) and test_j04c.
