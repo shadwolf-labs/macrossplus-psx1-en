@@ -15,3 +15,5 @@ Your feedback on each review, newest last.
 
 ## 2026-12-08 Subtitle position (user, DuckStation)
 - Menus, pilot screen and story debriefs after the fix (test_j04e): "in much better shape now. looks good."
+- M7_a0 2:17 (user, by ear): Isamu says "omae to baka yatteru..." -> "I don't have time to fool around with you!"
+  (user's choice, from the Manga Video translation). Added (136.8-139.7 s), seen on screen (captures/m7c).

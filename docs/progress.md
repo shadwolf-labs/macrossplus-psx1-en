@@ -145,3 +145,4 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   movies were, but moving them up covers the game's 3rd dialogue row -> user to check test_j04d in DuckStation.
 - User: menu and debrief subtitles cut off in DuckStation. Fixed: menus up 16 lines, debriefs at the top of the
   screen (checked in Redux, captures/j04e). test_j04e replaces test_j04d; test_vs10 rebuilt.
+- M7_a0 unclear spot settled by the user: Isamu's line added. test_m7c replaces test_m7b. M1_a0 spot: user checking.
