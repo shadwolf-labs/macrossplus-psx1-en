@@ -12,3 +12,6 @@ Your feedback on each review, newest last.
 - User: "Distributed by" still shows Japanese (the katakana Takara logo) -> replaced by "TAKARA". Built into
   test_t9 / test_j04c, not yet seen on screen (user: no rebuild needed just for that).
 - User asked whether the movies are still Japanese: yes, movie subtitles are the next phase.
+
+## 2026-12-08 Subtitle position (user, DuckStation)
+- Menus, pilot screen and story debriefs after the fix (test_j04e): "in much better shape now. looks good."
