@@ -40,7 +40,7 @@ Only Track 1 (the data track) is patched. Track 2 (the CD audio) and the `.cue` 
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Macross Plus - Game Edition (Japan) (Track 1).bin` (SLPS-02791) | `Macross Plus - Game Edition (Japan) (Track 1) [English 1.0].xdelta` |
+| `Macross Plus - Game Edition (Japan) (Track 1).bin` (SLPS-02791) | `Macross.Plus.-.Game.Edition.Japan.Track.1.English.1.0.xdelta` |
 
 Apply the patch to the Track 1 `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or
 another xdelta patcher. Keep the patched file's name as `Macross Plus - Game Edition (Japan) (Track 1).bin`
