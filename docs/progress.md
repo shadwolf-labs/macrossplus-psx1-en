@@ -146,3 +146,5 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
 - User: menu and debrief subtitles cut off in DuckStation. Fixed: menus up 16 lines, debriefs at the top of the
   screen (checked in Redux, captures/j04e). test_j04e replaces test_j04d; test_vs10 rebuilt.
 - M7_a0 unclear spot settled by the user: Isamu's line added. test_m7c replaces test_m7b. M1_a0 spot: user checking.
+- M1_a0 unclear spot settled by the user: two lines added. Both unclear movie spots are now done.
+  test_m1c replaces test_m1b; test_vs10 rebuilt.
