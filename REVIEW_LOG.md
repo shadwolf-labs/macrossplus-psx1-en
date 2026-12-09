@@ -19,3 +19,5 @@ Your feedback on each review, newest last.
   (user's choice, from the Manga Video translation). Added (136.8-139.7 s), seen on screen (captures/m7c).
 - M1_a0 0:47-0:51 (user, by ear): two speakers -> "I don't know what you're talking about!" / "Don't play dumb!"
   (Manga Video lines, user's choice). Added (47.0-48.9, 49.0-50.8 s), seen on screen (captures/m1c).
+- User: "Know-how" (mishearing of 脳波) -> "Brain wave(s)" by context. M0_a0 two lines; no other place. Seen on
+  screen (captures/vs11).

@@ -148,3 +148,5 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
 - M7_a0 unclear spot settled by the user: Isamu's line added. test_m7c replaces test_m7b. M1_a0 spot: user checking.
 - M1_a0 unclear spot settled by the user: two lines added. Both unclear movie spots are now done.
   test_m1c replaces test_m1b; test_vs10 rebuilt.
+- "Know-how" -> "Brain wave control system" / "Brain waves, beta wave: flat" (M0_a0; only place). test_vs11 is the
+  full disc now; test_vs10 to delete once DuckStation lets go of it.
