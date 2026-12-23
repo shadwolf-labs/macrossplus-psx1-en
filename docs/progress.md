@@ -181,5 +181,8 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   every line seen in time (captures/m8b), it ends at the expected frame; in DuckStation three lines seen, uncut, steady 15 fps (no slowdown); story movie M0_a0 unchanged.
 - Learned: Redux test runs read the user's real controller (START skipped the movie in the first run): drive.lua now
   cuts it off. YM_SPEED=10 runs Redux about 4x faster than real time. Only one Whisper model at a time (user).
-- Next: user review of the intro wording, then release as 1.0.2 when the user says so; delete test_vs12 once
-  test_vs13 is confirmed. Still open: Manga Video wording pass, full play-through.
+- User reviewed the wording ("Get away! How dare you..." at 3:36, rest fine) and asked for the release: 1.0.2.
+  test_vs14 = full disc = 1.0.2 (md5 3dfc2be1...). Patch applied with the real Delta Patcher: identical.
+- Didn't work: tools/deltapatcher_test.ps1 no longer sees the "Patch successfully applied!" box (it is now a child
+  window) and waits; the patched copy was compared by hand.
+- Next: Manga Video wording pass, full play-through (both still open).

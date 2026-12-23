@@ -24,4 +24,5 @@ Your feedback on each review, newest last.
 
 ## 2026-12-22 Intro movie (user, test_vs12)
 - User: "the intro isn't subtitled, we need subtitles laid over the videos (not within them)". True: the intro was
-  wrongly listed as only a song. 22 lines added over the picture (test_vs13). Wording not yet reviewed by the user.
+  wrongly listed as only a song. 22 lines added over the picture (test_vs13). Wording reviewed: all fine, except "Don't interfere..." ->
+  "Get away! How dare you..." (user). Seen on screen (test_vs14).

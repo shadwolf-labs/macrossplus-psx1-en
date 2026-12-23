@@ -3,7 +3,7 @@
 An English fan translation of *Macross Plus - Game Edition* (マクロスプラス －ゲームエディション－,
 Takara / Shoeisha, 2000, SLPS-02791) for the Sony PlayStation, by **shadwolf-labs**.
 
-**Current version: 1.0.1** (8 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.0.2** (22 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -22,6 +22,7 @@ Takara / Shoeisha, 2000, SLPS-02791) for the Sony PlayStation, by **shadwolf-lab
 
 - All story dialogue: the launch scenes and the debriefs after each mission, for both pilots (Guld and Isamu)
 - English subtitles for all the voiced story movies (scenes from the Macross Plus OVA); songs are not subtitled
+- English subtitles for the spoken scenes in the intro movie, laid over the picture
 - Subtitles for the spoken lines during missions and the control-room voices on the menus and debriefs (the
   original game shows no text for these)
 - The prologue text, the publisher card, the memory-card messages and the title screen (with a credit line)
@@ -40,7 +41,7 @@ Only Track 1 (the data track) is patched. Track 2 (the CD audio) and the `.cue` 
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Macross Plus - Game Edition (Japan) (Track 1).bin` (SLPS-02791) | `Macross.Plus.-.Game.Edition.Japan.Track.1.English.1.0.1.xdelta` |
+| `Macross Plus - Game Edition (Japan) (Track 1).bin` (SLPS-02791) | `Macross.Plus.-.Game.Edition.Japan.Track.1.English.1.0.2.xdelta` |
 
 Apply the patch to the Track 1 `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or
 another xdelta patcher. Keep the patched file's name as `Macross Plus - Game Edition (Japan) (Track 1).bin`
@@ -58,7 +59,7 @@ Track 1 after patching:
 
 | File | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
-| Track 1 (English 1.0.1) | 556,344,432 | 8C33AD3E | 241ce0cad55b76c8509e2f00658c8eae | 6246010a0c421633866414d6dbb15a2163fffb3b |
+| Track 1 (English 1.0.2) | 556,344,432 | 9F372D2C | 3dfc2be18a8eb14caf65963aa2c1e6e1 | b91db8a7e081471eb4d33349c40db49469f4cdd5 |
 
 The patched game is meant to run on a real PlayStation; it was tested in PCSX-Redux and DuckStation.
 
@@ -89,6 +90,7 @@ own the original game.
 
 ## Version history
 
+- **1.0.2** (2026-12-22): the spoken scenes in the intro movie now have English subtitles.
 - **1.0.1** (2026-12-08): the English staff-roll captions now show on DuckStation and real hardware (in 1.0
   they appeared only in some emulators), a little lower so a TV does not cut them off.
 - **1.0** (2026-12-08): first release.
