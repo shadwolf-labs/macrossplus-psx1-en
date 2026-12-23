@@ -23,8 +23,13 @@ Memory: the tops of the two VLC buffers ($800637D0 and $8008B7D0, 160 KB each, f
 story clips use ~26 KB, the theoretical worst case 112 KB): line set A $80084650.., resident code/font/list +
 line set B $800A8800..$800B37D0.
 
+The opening (entry 16, M8, full-screen 320x240 at x 0) has no black strip: its English is laid over the picture as
+it is shown (the movie data is untouched). FRAMEHOOK gives the letters a black outline (OUTLINE), and SLICEHOOK
+copies the letters' pixels into each decoded 16-pixel strip just before it is uploaded (lines at y OVY.., 32 rows).
+"First strip at x 0" (DECENV + $18) is how the code tells the opening from the story clips.
+
 Subtitles: script/movies.json {"M0_a0": [[start, end, "English"], ...]} (seconds, 15 frames a second; key = file
-M0-M7 + audio channel). "\n" in a text = line break; longer lines are wrapped at build time (max 2 lines).
+M0-M8 + audio channel). "\n" in a text = line break; longer lines are wrapped at build time (max 2 lines).
 """
 import json
 import os
@@ -53,6 +58,7 @@ X0 = 10                          # screen x of the line
 PICY = 12                        # story clips drawn at y 12 instead of 28 (table entries 0-15): the English then
                                  # ends at line 223, inside what a TV shows (at 28 it reached 236 and was cut off)
 YS = (190, 207)                  # screen y of the two lines (picture now ends at 188)
+OVY = 190                        # opening: screen y of the first of the two lines (32 rows, ends at 221)
 FPS = 15
 FONT = ("CabinCondensed-Bold.ttf", 17)
 LEVELS = (0, 96, 176, 255)
@@ -126,7 +132,7 @@ def subtitle_lists(widths):
     for k, key, last in entries():
         if k == 16 and test is not None:          # TEST ONLY: the opening slot plays story clip `test`
             key = entries()[test][1]
-        elif k == 16 or not subs.get(key):
+        elif not subs.get(key):
             continue
         rows = []
         for s, e, text in subs[key]:
@@ -196,6 +202,14 @@ FH_SET:
 FH_DRAW:
     jal RENDER
     nop
+    li t0, DECENV
+    lh t1, 0x18(t0)         # first strip at x 0 = the opening (text lies over the picture)
+    nop
+    bne t1, zero, FH_SHOW
+    nop
+    jal OUTLINE
+    move a0, s0
+FH_SHOW:
     la t0, CURSET
     sw s0, 0(t0)
     la t0, GEN
@@ -331,11 +345,120 @@ RD_END:
     jr ra
     nop
 
+OUTLINE:                    # a0 = line set: black (value 1) around every letter pixel, both lines as one 32-row block
+    li t0, OUTBYTES         # rows 1..30
+    addiu a0, a0, LW3
+    addu t0, a0, t0
+OL_PX:
+    lbu t1, 0(a0)
+    nop
+    sltiu t1, t1, 2
+    bne t1, zero, OL_NEXT
+    addiu t2, a0, NLW3
+    addiu t3, zero, 3       # rows above, same, below
+OL_ROW:
+    addiu t4, zero, 3
+    addiu t5, t2, -3
+OL_COL:
+    lbu t6, 0(t5)
+    addiu t4, t4, -1
+    bne t6, zero, OL_SKIP
+    addiu t7, zero, 1
+    sb t7, 0(t5)
+    sb t7, 1(t5)
+    sb t7, 2(t5)
+OL_SKIP:
+    bgtz t4, OL_COL
+    addiu t5, t5, 3
+    addiu t3, t3, -1
+    bgtz t3, OL_ROW
+    addiu t2, t2, LW3
+OL_NEXT:
+    addiu a0, a0, 3
+    bne a0, t0, OL_PX
+    nop
+    jr ra
+    nop
+
+OVERLAY:                    # a0 = strip rect (x in 24-bit halfwords), a1 = its pixels: copy the letters into it
+    lh t0, 0(a0)
+    la t1, OVSET
+    bne t0, zero, OV_GO
+    nop
+    la t2, CURIDX           # first strip of a frame: which text this whole frame gets
+    lw t2, 0(t2)
+    move t3, zero
+    bltz t2, OV_LATCH
+    nop
+    la t3, CURSET
+    lw t3, 0(t3)
+    nop
+OV_LATCH:
+    sw t3, 0(t1)
+OV_GO:
+    lw t1, 0(t1)            # line set
+    nop
+    beq t1, zero, OV_END
+    sll t0, t0, 1           # byte offset of the strip in a picture row (48 a strip)
+    addiu t0, t0, NX0      # ... in a text row (starts at x X0)
+    addiu t2, zero, 48      # bytes to do
+    li t3, OVOFF
+    addu t3, a1, t3         # strip row OVY
+    bgez t0, OV_L
+    nop
+    addu t2, t2, t0         # left of the text: skip
+    subu t3, t3, t0
+    move t0, zero
+OV_L:
+    addiu t4, zero, LW3
+    subu t4, t4, t0         # text bytes left in the row
+    slt t5, t4, t2
+    beq t5, zero, OV_R
+    nop
+    move t2, t4
+OV_R:
+    addu t1, t1, t0
+    addiu t4, zero, 32
+OV_ROW:
+    move t5, t1
+    move t6, t3
+    addu t7, t1, t2
+OV_PX:
+    lbu t8, 0(t5)
+    addiu t5, t5, 3
+    beq t8, zero, OV_N
+    nop
+    sb t8, 0(t6)
+    sb t8, 1(t6)
+    sb t8, 2(t6)
+OV_N:
+    bne t5, t7, OV_PX
+    addiu t6, t6, 3
+    addiu t1, t1, LW3
+    addiu t4, t4, -1
+    bgtz t4, OV_ROW
+    addiu t3, t3, 48
+OV_END:
+    jr ra
+    nop
+
 SLICEHOOK:                  # a0 = strip rect, a1 = pixels (MDEC callback)
     addiu sp, sp, -32
     sw ra, 16(sp)
     sw a0, 20(sp)
     sw s0, 24(sp)
+    li t0, DECENV
+    lh t1, 0x18(t0)
+    nop
+    bne t1, zero, SH_STORY
+    nop
+    jal OVERLAY             # the opening: letters into the strip, then upload it
+    nop
+    lw a0, 20(sp)
+    lw ra, 16(sp)
+    j LOADIMAGE
+    addiu sp, sp, 32
+SH_STORY:
     jal LOADIMAGE           # the strip, as before
     nop
     lw a0, 20(sp)
@@ -383,6 +506,7 @@ SH_RET:
     .align 4
 CURIDX: .word -1
 CURSET: .word 0
+OVSET: .word 0
 GEN: .word 0
 UPGEN: .word 0, 0
 LISTN: .word 0
@@ -459,7 +583,8 @@ MS_FLUSH:
 
 def consts():
     return {"SETA": SETA, "SETB": SETB, "RES": RES, "DECENV": DECENV, "LOADIMAGE": LOADIMAGE, "CDSEARCH": CDSEARCH,
-            "LBYTES": LBYTES, "LBYTES2": 2 * LBYTES, "LW": LW, "LH": LH, "LW3": LW * 3,
+            "LBYTES": LBYTES, "LBYTES2": 2 * LBYTES, "LW": LW, "LH": LH, "LW3": LW * 3, "NLW3": -LW * 3,
+            "OUTBYTES": 30 * LW * 3, "NX0": -X0 * 3, "OVOFF": OVY * 48,
             "LV0": LEVELS[0], "LV1": LEVELS[1], "LV2": LEVELS[2], "LV3": LEVELS[3],
             "RX": X0 * 3 // 2, "RW": LW * 3 // 2, "RY0": YS[0], "RY1": YS[1], "RY2": YS[0] + 240, "RY3": YS[1] + 240}
 

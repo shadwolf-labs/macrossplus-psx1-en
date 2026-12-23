@@ -16,6 +16,12 @@ local out = os.getenv("YM_OUT") or "out/redux"
 local plan = dofile(os.getenv("YM_PLAN"))
 local pad = PCSX.SIO0.slots[1].pads[1]
 local B = PCSX.CONSTS.PAD.BUTTON
+-- Test runs must not react to the user's own controller / keyboard (it skipped a movie once), nor make sound.
+-- YM_SPEED: run N times faster than a real console (host pacing only; the emulated timing is the same).
+for i = 1, 2 do PCSX.settings.pads[i].PadType = "Keyboard"; PCSX.settings.pads[i].ID = 9 end
+PCSX.settings.spu.Mute = true
+PCSX.settings.spu.Speed = tonumber(os.getenv("YM_SPEED") or "1")
+print("PADTYPE " .. tostring(PCSX.settings.pads[1].PadType) .. " SPEED " .. tostring(PCSX.settings.spu.Speed))
 local frame = 0
 local releases = {}
 local loaded = false

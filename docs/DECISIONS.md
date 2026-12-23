@@ -94,3 +94,10 @@ Never part of the release. Reverse: just don't build them.
 - Story debriefs (mode byte $801F3B62 = 4): the dialogue box fills the bottom, so the radio-chatter subtitles go
   to the top of the screen (lines 24-68, over the frame decoration; user agreed they can't go up at the bottom).
   Reverse: remove the 6 lines after "addiu t8, t7, YBOT2" in voicesubs.py BLOCK; YBOT2 back to -(2 * TH + 4).
+
+## 2026-12-22 Intro movie subtitles
+- The intro (M8) fills the screen, so its English lies over the picture (user: "laid over the videos (not within
+  them)"): white letters, black outline, lines at y 190-221. The song in the middle has no subtitles (standing rule).
+  Reverse: remove "M8_a2" from script/movies.json; position = OVY in tools/moviesubs.py.
+- tools/redux/drive.lua: test runs ignore the user's real controller / keyboard and are muted. Reverse: remove the
+  PCSX.settings lines.

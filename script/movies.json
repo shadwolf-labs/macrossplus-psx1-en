@@ -188,5 +188,29 @@
 [140.10, 144.12, "I'll take care of the monster.\nYou go to Myung."],
 [144.40, 145.54, "Guld!?"],
 [146.42, 151.42, "Myung is waiting for you.\nGo, and bring her back no matter what."]
+],
+"M8_a2": [
+[5.2, 9.6, "Enough.\nForget about what happened back then."],
+[14.4, 16.2, "I'll make you forget."],
+[25.0, 27.3, "Oh, Chief Bowman."],
+[27.5, 29.6, "It's been a long time, Isamu."],
+[30.8, 32.0, "Who's that?"],
+[33.0, 35.4, "Have you forgotten me?"],
+[36.8, 40.4, "Oh, if it isn't Myung,\nthe idol of the school festival!"],
+[40.4, 43.4, "So you ended up as Guld's woman."],
+[54.9, 57.8, "Why, you... You want a fight? Fine!"],
+[59.7, 61.0, "Stop it!"],
+[68.8, 71.3, "Things are different now."],
+[76.9, 79.0, "I won't let you have her."],
+[79.2, 83.1, "Do what you like.\nBut I'm not giving up the project."],
+[83.4, 87.3, "I won't hand it over to a traitor like you."],
+[198.0, 199.6, "Damn you, Isamu!"],
+[207.9, 209.3, "Stop it!"],
+[215.9, 218.0, "Don't interfere..."],
+[219.4, 225.6, "If I gave the YF-21 downforce right now, he'd..."],
+[229.5, 231.0, "What!?"],
+[236.5, 238.4, "You..."],
+[238.4, 242.6, "Don't tell me... you did that on purpose..."],
+[248.8, 252.2, "Sorry about that. It was an accident."]
 ]
 }

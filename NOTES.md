@@ -204,8 +204,16 @@ b08c35f110bc7ce47a72fbbdaef9d73b (compare with Redump before release). (c) 1994 
   entry $801EA8D8, pointed at sectors after the last file by build_disc "@ADDR") to $800A98A0, then CINIT sets
   VARS. Picture at VRAM (448,480), CLUT (448,504). Letterbox = two GsSortBoxFill at priority 0: caption is linked
   after the last item of the list (walk to the closing packet $801EBE80).
-- Movies: entries 0-15 = story clips (moviesubs.entries()), 16 = opening M8 (song, no subtitles).
+- Movies: entries 0-15 = story clips (moviesubs.entries()), 16 = opening M8 (22 spoken lines + song; see the end).
   MP_MOVIETEST=k (test only) plays clip k in the opening's slot.
 - V.XA re-check with 3 models (2026-12-08, work/audio/vxa_unmatched.tsv): the only speech without a picture line
   is exactly the never-played clips 253 (ch22 "dragon-bird special"), 254 (ch2 Yang), 255 (ch5), 257 (ch0 Lucy),
   258 (ch26): the cut Isamu/Yang/Lucy scene. Every played story clip has its (translated) picture line.
+
+## Opening movie M8: speech and live overlay (2026-12-22)
+- M8 is NOT only a song: dialogue at 0:05-1:27 (the windmill hill scene) and 3:18-4:12 (the YF-19/YF-21 fight), the
+  song between them. Transcribed with Whisper v2/v3/turbo (work/audio/m8); English = script/movies.json "M8_a2".
+- 320x240 full screen, 24-bit, x 0: no black strip. moviesubs.py copies the outlined letters into each decoded
+  16-px MDEC strip just before LoadImage (OVERLAY), so they lie over the picture; M8.STR itself is unchanged.
+  Lines at y 190-221. Told apart from story clips by first strip x = 0 (DECENV + $18).
+- Largest M8 frame after VLC decoding: 52,608 bytes, far below our areas at the tops of the VLC buffers.

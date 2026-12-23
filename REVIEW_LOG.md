@@ -21,3 +21,7 @@ Your feedback on each review, newest last.
   (Manga Video lines, user's choice). Added (47.0-48.9, 49.0-50.8 s), seen on screen (captures/m1c).
 - User: "Know-how" (mishearing of 脳波) -> "Brain wave(s)" by context. M0_a0 two lines; no other place. Seen on
   screen (captures/vs11).
+
+## 2026-12-22 Intro movie (user, test_vs12)
+- User: "the intro isn't subtitled, we need subtitles laid over the videos (not within them)". True: the intro was
+  wrongly listed as only a song. 22 lines added over the picture (test_vs13). Wording not yet reviewed by the user.

@@ -174,3 +174,12 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
   work/release (1.0.1 patch). Asked the user about EBOOT.PBP (not ours) and test_j04c.
 - 1.0.1 published (user: yes): github release v1.0.1 = staff-roll caption fix; downloaded asset md5 = local patch.
   EBOOT.PBP and test_j04c deleted (user). Test discs now: test_vs12 (full = 1.0.1), test_end7 (ending jump).
+
+## 2026-12-22 Intro movie subtitles (found by the user; missing in 1.0 and 1.0.1)
+- Finished: 22 spoken lines of the intro transcribed (Whisper v2/v3/turbo), translated, and drawn live over the
+  full-screen picture (tools/moviesubs.py). test_vs13 = full disc with this. Checked in Redux: whole intro played,
+  every line seen in time (captures/m8b), it ends at the expected frame; in DuckStation three lines seen, uncut, steady 15 fps (no slowdown); story movie M0_a0 unchanged.
+- Learned: Redux test runs read the user's real controller (START skipped the movie in the first run): drive.lua now
+  cuts it off. YM_SPEED=10 runs Redux about 4x faster than real time. Only one Whisper model at a time (user).
+- Next: user review of the intro wording, then release as 1.0.2 when the user says so; delete test_vs12 once
+  test_vs13 is confirmed. Still open: Manga Video wording pass, full play-through.
