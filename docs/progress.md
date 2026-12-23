@@ -186,3 +186,6 @@ Next: user review (cutscenes first: movies, staff roll), then the decisions list
 - Didn't work: tools/deltapatcher_test.ps1 no longer sees the "Patch successfully applied!" box (it is now a child
   window) and waits; the patched copy was compared by hand.
 - Next: Manga Video wording pass, full play-through (both still open).
+- 1.0.2 published (github release v1.0.2; downloaded files = local). Cleanup (user request): deleted test_vs12, test_vs13,
+  test_end7 (ending jump: insert.py NAME --ending rebuilds it), captures/, old patches. Kept: test_vs14 (= 1.0.2),
+  work/disc, tims, lines, audio (needed to build / for the Manga pass), work/release (1.0.2).
