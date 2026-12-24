@@ -3,6 +3,8 @@
 An English fan translation of *Macross Plus - Game Edition* (マクロスプラス －ゲームエディション－,
 Takara / Shoeisha, 2000, SLPS-02791) for the Sony PlayStation, by **shadwolf-labs**.
 
+**Platform:** PlayStation (PS1 / PSX).
+
 **Current version: 1.0.2** (22 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
